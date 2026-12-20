@@ -9,6 +9,8 @@ v3.0.13 增量（相对 v3.0.7）：上游 v3.0.8~v3.0.13 只动宿主侧 JS/安
 
 用法: python3 build_genn_v313.py <源 settings.pb> <输出 settings.pb>
 """
+# 上游原作者：Minglink（无限一代至四代原作者）
+# 原项目：无限N代（dsh-infinite-gen-n）https://github.com/Minglink/dsh-infinite-gen-n
 import json, os, sys, hashlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))

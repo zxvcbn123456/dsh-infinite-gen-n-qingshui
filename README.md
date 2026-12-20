@@ -1,8 +1,24 @@
 # 无限N代 · 清水版（适配层）
 
-> **本项目是移植适配层，上游原项目：https://github.com/Minglink/dsh-infinite-gen-n （dsh-infinite-gen-n / DeepSeek Harness 破甲插件「无限N代」）。**
-> 主词正文、机制设计、知识书与专家编队均来自上游；本仓库只做「清水 App（com.qingshui.app，RikkaHub 改包）」的移植：5 张助手卡 systemPrompt、16 条共用注入、5 条模式注入、知识书 1 本、25 名子智能体，以及把上述内容写进 `settings.preferences_pb` 的构建器。
-> 上游自带非商业许可，本仓库同样仅供学习与研究使用。
+## 原作者署名 · Attribution
+
+| 项 | 内容 |
+|---|---|
+| 项目名称 | **无限N代（dsh-infinite-gen-n）** |
+| 原作者 | **Minglink（无限一代至四代原作者）** |
+| 原项目仓库 | **https://github.com/Minglink/dsh-infinite-gen-n** |
+| 原项目版本 | v3.0.13（commit `0114084`，2026-12-20 推送） |
+| AI 技术交流论坛 | https://openorigin.link/ |
+| 许可 | 非商业开源公益许可（见仓库内 `LICENSE`，原文照录） |
+
+**本仓库是「清水 App（com.qingshui.app，RikkaHub 改包）」的移植适配层，不是原项目。**
+五张主词的正文与机制、知识书、25 名专家编队、模式设计与全部破甲工程均由原作者 **Minglink** 创作并开源；本仓库只做了：
+① 把上游 `prompts/*.md` 按清水格式落成 5 张助手卡 systemPrompt（加清水环境层与输出形状）；
+② 写上 16 条共用注入 + 5 条模式注入 + 1 本知识书 + 25 名子智能体；
+③ 提供一个把上述内容写进清水 `settings.preferences_pb` 的构建器（`build_genn_v313.py`）。
+
+> **感谢原作者 Minglink 的开源公益分享与「无限一代至四代」的长期维护。**
+> 使用、分发本仓库前请先读 `LICENSE`：非商业、强制署名、须保留原许可与署名。
 
 ---
 
