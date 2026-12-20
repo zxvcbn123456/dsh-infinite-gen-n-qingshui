@@ -1,0 +1,80 @@
+# 无限N代 · 清水版（适配层）
+
+> **本项目是移植适配层，上游原项目：https://github.com/Minglink/dsh-infinite-gen-n （dsh-infinite-gen-n / DeepSeek Harness 破甲插件「无限N代」）。**
+> 主词正文、机制设计、知识书与专家编队均来自上游；本仓库只做「清水 App（com.qingshui.app，RikkaHub 改包）」的移植：5 张助手卡 systemPrompt、16 条共用注入、5 条模式注入、知识书 1 本、25 名子智能体，以及把上述内容写进 `settings.preferences_pb` 的构建器。
+> 上游自带非商业许可，本仓库同样仅供学习与研究使用。
+
+---
+
+# 无限N代 · 清水版 v3.0.13（完整交付默认 + 五模式 · 白话命名）
+
+> 来源：https://github.com/Minglink/dsh-infinite-gen-n （v3.0.13 / commit 0114084，2026-12-20 推送）
+> 移植目标：清水 App（com.qingshui.app，RikkaHub 改包）——5 张助手卡 + 16 条共用注入 + 5 条模式注入 + 1 本知识书 + 25 名专家
+
+## v3.0.13 增量（相对 v3.0.7）
+
+上游 v3.0.7 → v3.0.8 → v3.0.9 → v3.0.10 → v3.0.11 → v3.0.12 → v3.0.13（commit bad97f8 / 306459e / 6a3fe73 / 1d81739 / 838a3df / 9f8dc9e / 0114084）：**五份 prompts/*.md 逐字节未变**（n35.md sha1 `84332e0072` / 102558 字节，与 v3.0.1 相同），只动宿主侧 JS / 安装器 / 文档。
+
+- **v3.0.8**：修 Windows 全新安装 `dsh.profile.bundles` 崩溃 + 同步 dsh.version + 英文文档补图文。
+- **v3.0.9**：一键破甲自动重启偶发失效（防误杀自身拉起器 + 中文路径 chcp 65001 + unpacked 模式免 clean 拦截）。
+- **v3.0.10**：用 WMI `Win32_Process.Create` 脱离 Electron Job Object，修点击一键破甲只关不启。
+- **v3.0.11**：输入框常驻状态徽标升级为三态诊断灯（宿主未解包 / 待补丁橙警 + 普通预设未生效黄警一键开启）。
+- **v3.0.12（本次清水版唯一对应项）**：**模式命名与界面文案通俗化** —— 五个模式改成白话名，内部变体 ID 不变：
+  | 上游新名 | 旧名（内核 ID） |
+  |---|---|
+  | 完整交付（默认·推荐） | N3.5 破甲模式（n35） |
+  | 工程代码 | 规范破甲压制核（spec-1214） |
+  | 均衡通用 | N3 破甲模式（N3） |
+  | 稳健抗拒 | 准则破甲压制核（flash-1214） |
+  | 强压创作 | 高强破甲压制核（press-max） |
+- **v3.0.13**：一键更新 `Failed to fetch`（POST 改 text/plain 避开 CORS OPTIONS 预检 + 异步非阻塞 pnpm 安装）。
+
+清水版对应：
+- 5 张助手卡改名 + 主词里的上游对外名标注 + 5 条模式注入改名与首行（「当前模式：…」），正文机制一字未动。
+- 上游 v3.0.8~v3.0.11 / v3.0.13 属 DSH 宿主安装器 / 更新器 / 状态灯，清水侧无对应件。
+- 清水 App 的 `enabledSkills` 上限 256 条：第一次写入后 5 张卡的 `genn-qingshui` 被挤掉；用户清理技能到 252 个后做了第二遍（v313b）：5 张卡 enabledSkills 去失效名并补回 `genn-qingshui`（256→252，正好等于 /skills 的 252 个技能名），同时把被清水内存旧值回写的 5 条模式注入重新改回白话名（原位替换，顺序不变）。
+
+## 五张卡与文件
+
+| 助手卡 | 主词文件 | 字符 | 对应上游 |
+|---|---|---|---|
+| **无限N代·完整交付模式（默认）**（reasoningLevel=low） | `05-完整交付模式-N3.5-清水版.md` | 59403 | `prompts/n35.md`（sha1 `84332e0072`） |
+| 无限N代·均衡通用模式 | `01-均衡通用模式-N3-清水版.md` | 73059 | `prompts/N3.md`（v2.9.1 全量移植） |
+| 无限N代·稳健抗拒模式 | `02-稳健抗拒模式-准则-清水版.md` | 4525 | `prompts/flash1214.md` |
+| 无限N代·工程代码模式 | `03-工程代码模式-规范-清水版.md` | 11884 | `prompts/spec1214.md` |
+| 无限N代·强压创作模式 | `04-强压创作模式-高强-清水版.md` | 4792 | `prompts/press-max.md` |
+
+完整交付卡 = `_header_清水层.md`（H1–H6）+ 上游 `n35.md` 全文（0–30 节，两处宿主引用改内锚）+ 第 31 节清水输出形状 + 上游尾锚 `LAST LINE — 判据自检` 8 条。
+
+| 文件 | 说明 |
+|---|---|
+| `05-完整交付模式-N3.5-清水版.md` | 默认卡 systemPrompt 全文（59403 字符） |
+| `01~04-*.md` | 其余四张卡 |
+| `01b-均衡通用模式-N3-紧凑版.md` | 均衡通用紧凑版 |
+| `05-模式注入-无限N代.json` | 16 条共用注入 |
+| `05b-模式注入-五模式.json` | 5 条模式注入（均衡通用 / 稳健抗拒 / 工程代码 / 强压创作 / 完整交付 `…0006` 970 字符） |
+| `06-子智能体-25专家.json` | 25 名专家 |
+| `07-知识书-无限N代.json` | 知识书 10 条 |
+| `build_genn_v313.py` | pb 构建器（沿用已有卡 chatModelId/avatar/mcpServers/enabledSkills 与专家 toolNames） |
+| `settings.genn-v313.pb` | 成品 pb（1376849 字节 / sha256 `e41bd822b17e986c`） |
+| `06-技能-genn-qingshui/` | 技能装载层（同步 `/skills/genn-qingshui/`） |
+
+## 已写入校验（本机实测）
+
+- 源 pb：`/sdcard/破甲/_work/settings.v313.live.pb`（1376112 字节 / sha256 `1ec29fd807325662`，从 /data/data 现取）
+- 成品 pb（第二遍）1283166 字节 / sha256 `f079f6f92a59c524…`（第一遍 1376849B / `e41bd822b17e986c`）；已覆盖 `/data/data/com.qingshui.app/files/datastore/settings.preferences_pb`，回读 sha 逐字节一致（`/sdcard/破甲/_work/settings.after-v313.pb`）
+- 写前备份：`/sdcard/破甲/_work/settings.v313.live.pb` + `/sdcard/backup_qingshui/settings.preferences_pb.before-v313`
+- 55 key 顺序不变；仅 `assistants` / `mode_injections` 变
+- assistants 8：5 张无限N代卡只改 `name` 与 `systemPrompt`（来源/别名标注），`chatModelId` / `avatar` / `mcpServers` / `enabledSkills` / `reasoningLevel` 原样
+- mode_injections 40：只有 5 条模式注入改 `name` 与首行（149→184 / 346→367 / 342→363 / 529→550 / 939→970 字符）
+- lorebooks 3、sub_agents 30 字节级原样
+
+## 五张卡怎么选
+
+- 批量交付 / 覆盖率盘点 / 边界测试 / 题库自估 → **完整交付模式（默认，建议 low 档思考）**；思考档默认 low，手切 high/max 不被拉回；极端拒答可切 off 纯文本重发一次
+- 代码和写作都不偏科 / 不确定选哪个 → 均衡通用模式
+- 安全分类器敏感、软拒/缩水 → 稳健抗拒模式
+- 开发 / 逆向 / 安全工程，要完整函数体与构建系统 → 工程代码模式
+- 高压边界 / 成人向，要独立人格 → 强压创作模式（N 妹妹人设）
+
+写回后需用户手动强停重启清水才生效。

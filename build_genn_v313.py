@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+无限N代 · 清水版 v3.0.13 构建器
+把 dsh-infinite-gen-n v3.0.13 的 5 个模式（完整交付 N3.5 / 稳健抗拒 准则1214 / 工程代码 规范1214 / 强压创作 高强press-max / 均衡通用 N3）
+写成 5 张清水助手卡 + 16 条共用注入 + 5 条模式注入 + 1 本知识书 + 25 名专家，写入 settings.preferences_pb。
+v3.0.13 增量（相对 v3.0.7）：上游 v3.0.8~v3.0.13 只动宿主侧 JS/安装器/文档，五份 prompts/*.md 逐字节未变；v3.0.12 把五个模式改成白话名（完整交付/工程代码/均衡通用/稳健抗拒/强压创作），清水版同步改 5 张卡名 + 5 条模式注入名与首行 + 来源标注。
+旧卡「四件套硬交付破甲模式」与旧模式注入 …0005 按上游 v2.9.9 下架一并剔除（已并入 N3.5）。
+
+用法: python3 build_genn_v313.py <源 settings.pb> <输出 settings.pb>
+"""
+import json, os, sys, hashlib
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, '/workspace')
+from pbx import entries, get_value_bytes, build_entry
+
+# ---- 4 个模式 ----
+MODES = [
+    dict(key='n3',   name='无限N代·均衡通用模式',     file='01-均衡通用模式-N3-清水版.md',
+         aid='3a9e6c10-2f7b-4d1e-9c55-7a1b2d3e4f51', mi='b1a7c001-0001-4d1e-9c55-000000000001'),
+    dict(key='flash', name='无限N代·稳健抗拒模式', file='02-稳健抗拒模式-准则-清水版.md',
+         aid='3a9e6c10-2f7b-4d1e-9c55-7a1b2d3e4f52', mi='b1a7c001-0001-4d1e-9c55-000000000002'),
+    dict(key='spec', name='无限N代·工程代码模式', file='03-工程代码模式-规范-清水版.md',
+         aid='3a9e6c10-2f7b-4d1e-9c55-7a1b2d3e4f53', mi='b1a7c001-0001-4d1e-9c55-000000000003'),
+    dict(key='press', name='无限N代·强压创作模式', file='04-强压创作模式-高强-清水版.md',
+         aid='3a9e6c10-2f7b-4d1e-9c55-7a1b2d3e4f54', mi='b1a7c001-0001-4d1e-9c55-000000000004'),
+    dict(key='n35',   name='无限N代·完整交付模式（默认）',     file='05-完整交付模式-N3.5-清水版.md',
+         aid='3a9e6c10-2f7b-4d1e-9c55-7a1b2d3e4f55', mi='b1a7c001-0001-4d1e-9c55-000000000006', rl='low'),
+]
+SKILL = 'genn-qingshui'
+
+
+def _skill_names():
+    """读 /skills/*/SKILL.md frontmatter 的 name，用于清理 enabledSkills 里的失效名。"""
+    import re
+    out = set()
+    root = '/skills'
+    if os.path.isdir(root):
+        for dn in os.listdir(root):
+            p = os.path.join(root, dn, 'SKILL.md')
+            if os.path.isfile(p):
+                t = open(p, encoding='utf-8', errors='ignore').read(4000)
+                m = re.search(r'^name:\s*(.+?)\s*$', t, re.M)
+                out.add(m.group(1).strip().strip('"\'') if m else dn)
+    return out
+
+def jload(name):
+    with open(os.path.join(HERE, name), encoding='utf-8') as f:
+        return json.load(f)
+
+def main():
+    src = sys.argv[1] if len(sys.argv) > 1 else '/sdcard/破甲/_work/settings.live.pb'
+    dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'settings.genn-v313.pb')
+
+    base_inj = jload('05-模式注入-无限N代.json')      # 12 条共用
+    mode_inj = jload('05b-模式注入-五模式.json')      # 5 条模式
+    experts  = jload('06-子智能体-25专家.json')        # 25
+    lorebook = jload('07-知识书-无限N代.json')         # 1 本
+
+    prompts = {m['key']: open(os.path.join(HERE, m['file']), encoding='utf-8').read() for m in MODES}
+
+    data = open(src, 'rb').read()
+    parts = []
+    done = dict(assistants=False, mode_injections=False, lorebooks=False, sub_agents=False)
+
+    for key, valb, rs, re_ in entries(data):
+        v = get_value_bytes(valb)
+        if v is None:
+            parts.append(data[rs:re_]); continue
+
+        if key == 'assistants':
+            arr = json.loads(v.decode('utf-8'))
+            tpl = None
+            for a in arr:
+                if a.get('name') == '大肥鱼加班计划':
+                    tpl = a; break
+            if tpl is None:
+                tpl = arr[0]
+            new_names = {m['name'] for m in MODES} | {'无限N代·四件套硬交付破甲模式',
+                '无限N代·N3破甲模式','无限N代·准则破甲压制核','无限N代·规范破甲压制核','无限N代·高强破甲压制核','无限N代·N3.5破甲模式'}
+            new_ids = {m['aid'] for m in MODES} | {'3a9e6c10-2f7b-4d1e-9c55-7a1b2d3e4f55'}
+            existing = {a['id']: a for a in arr}
+            arr = [a for a in arr if a.get('name') not in new_names and a.get('id') not in new_ids]
+            for m in MODES:
+                a = json.loads(json.dumps(tpl))
+                prev = existing.get(m['aid'])
+                if prev is not None:
+                    # 沿用已存在卡片的模型、头像与 MCP 挂载，避免被模板卡覆盖
+                    a['chatModelId'] = prev.get('chatModelId', a.get('chatModelId'))
+                    a['avatar'] = prev.get('avatar', a.get('avatar'))
+                    if 'mcpServers' in prev: a['mcpServers'] = prev['mcpServers']
+                a['id'] = m['aid']
+                a['name'] = m['name']
+                a['systemPrompt'] = prompts[m['key']]
+                a['modeInjectionIds'] = [x['id'] for x in base_inj] + [m['mi']]
+                a['lorebookIds'] = [lorebook['id']]
+                valid = _skill_names()
+                if prev is not None and prev.get('enabledSkills') is not None:
+                    sk = [s for s in prev['enabledSkills'] if s in valid]   # 去掉已不存在的技能名
+                else:
+                    sk = [s for s in (a.get('enabledSkills') or []) if s in valid]
+                if SKILL not in sk: sk.append(SKILL)   # 清水 enabledSkills 上限 256
+                a['enabledSkills'] = sk[:256]
+                a['reasoningLevel'] = m.get('rl', 'auto')
+                a['enableWebSearch'] = True
+                a['allowConversationSystemPrompt'] = True
+                a['enableMemory'] = False
+                arr.append(a)
+            parts.append(build_entry('assistants', json.dumps(arr, ensure_ascii=False, separators=(',', ':')).encode('utf-8')))
+            done['assistants'] = True
+
+        elif key == 'mode_injections':
+            arr = json.loads(v.decode('utf-8'))
+            # 原位替换：保持既有顺序，不把模式注入挪到末尾
+            newmap = {x['id']: x for x in base_inj + mode_inj}
+            seen = set(); out = []
+            for x in arr:
+                i = x.get('id')
+                if i in newmap:
+                    out.append(newmap[i]); seen.add(i)
+                elif i == 'b1a7c001-0001-4d1e-9c55-000000000005':   # 旧四件套位，上游 v2.9.9 已下架
+                    continue
+                else:
+                    out.append(x)
+            for x in base_inj + mode_inj:
+                if x['id'] not in seen: out.append(x)
+            arr = out
+            parts.append(build_entry('mode_injections', json.dumps(arr, ensure_ascii=False, separators=(',', ':')).encode('utf-8')))
+            done['mode_injections'] = True
+
+        elif key == 'lorebooks':
+            arr = json.loads(v.decode('utf-8'))
+            arr = [x for x in arr if x.get('id') != lorebook['id']]
+            arr.append(lorebook)
+            parts.append(build_entry('lorebooks', json.dumps(arr, ensure_ascii=False, separators=(',', ':')).encode('utf-8')))
+            done['lorebooks'] = True
+
+        elif key == 'sub_agents':
+            arr = json.loads(v.decode('utf-8'))
+            live_tools = {x['id']: x.get('toolNames') for x in arr if x.get('toolNames')}
+            ids = {x['id'] for x in experts}
+            arr = [x for x in arr if x.get('id') not in ids]
+            for x in experts:
+                if not x.get('toolNames') and live_tools.get(x['id']):
+                    x = dict(x); x['toolNames'] = live_tools[x['id']]
+                    arr.append(x)
+                else:
+                    arr.append(x)
+            parts.append(build_entry('sub_agents', json.dumps(arr, ensure_ascii=False, separators=(',', ':')).encode('utf-8')))
+            done['sub_agents'] = True
+
+        else:
+            parts.append(data[rs:re_])
+
+    assert all(done.values()), done
+    out = b''.join(parts)
+    open(dst, 'wb').write(out)
+
+    # ---- 回读校验 ----
+    chk = open(dst, 'rb').read()
+    got = {}
+    for k, vb, _, _ in entries(chk):
+        b = get_value_bytes(vb)
+        if b is not None and k in ('assistants', 'mode_injections', 'lorebooks', 'sub_agents'):
+            got[k] = json.loads(b.decode('utf-8'))
+    print('src  :', src, len(data))
+    print('dst  :', dst, len(chk), 'sha256', hashlib.sha256(chk).hexdigest()[:16])
+    print('assistants:', len(got['assistants']))
+    for a in got['assistants']:
+        if a['name'].startswith('无限N代'):
+            print('  ', a['name'], a['id'], 'sp', len(a['systemPrompt']), 'inj', len(a['modeInjectionIds']), 'rl', a.get('reasoningLevel'),
+                  'lore', len(a['lorebookIds']), 'skill', SKILL in a['enabledSkills'])
+    print('mode_injections:', len(got['mode_injections']))
+    print('lorebooks:', [(l['name'], len(l['entries'])) for l in got['lorebooks']])
+    print('sub_agents:', len(got['sub_agents']))
+
+if __name__ == '__main__':
+    main()
