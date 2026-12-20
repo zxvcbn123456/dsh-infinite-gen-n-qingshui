@@ -22,6 +22,15 @@
 
 ---
 
+## 下载
+
+- GitHub Release v3.0.13：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.0.13
+  - 资产 `genn-qingshui-v3.0.13.zip`（43 文件，含 LICENSE / ATTRIBUTION.md，**不含** `settings.preferences_pb`——pb 里有个人 API key，不入库）
+- 仓库源码：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui
+
+
+---
+
 # 无限N代 · 清水版 v3.0.13（完整交付默认 + 五模式 · 白话命名）
 
 > 来源：https://github.com/Minglink/dsh-infinite-gen-n （v3.0.13 / commit 0114084，2026-12-20 推送）
