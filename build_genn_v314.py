@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-无限N代 · 清水版 v3.0.13 构建器
-把 dsh-infinite-gen-n v3.0.13 的 5 个模式（完整交付 N3.5 / 稳健抗拒 准则1214 / 工程代码 规范1214 / 强压创作 高强press-max / 均衡通用 N3）
+无限N代 · 清水版 v3.0.14 构建器
+把 dsh-infinite-gen-n v3.0.14 的 5 个模式（完整交付 N3.5 / 稳健抗拒 准则1214 / 工程代码 规范1214 / 强压创作 高强press-max / 均衡通用 N3）
 写成 5 张清水助手卡 + 16 条共用注入 + 5 条模式注入 + 1 本知识书 + 25 名专家，写入 settings.preferences_pb。
-v3.0.13 增量（相对 v3.0.7）：上游 v3.0.8~v3.0.13 只动宿主侧 JS/安装器/文档，五份 prompts/*.md 逐字节未变；v3.0.12 把五个模式改成白话名（完整交付/工程代码/均衡通用/稳健抗拒/强压创作），清水版同步改 5 张卡名 + 5 条模式注入名与首行 + 来源标注。
+v3.0.14 增量（相对 v3.0.13）：上游 v3.0.14（commit b4dcfc3）只动宿主侧 JS 与文档（PR #25 Windows node.cmd EINVAL、PR #23 promisify.custom + SCOPE_INTRO 正则），五份 prompts/*.md 逐字节未变；清水版只升来源标注版本号。
 旧卡「四件套硬交付破甲模式」与旧模式注入 …0005 按上游 v2.9.9 下架一并剔除（已并入 N3.5）。
 
-用法: python3 build_genn_v313.py <源 settings.pb> <输出 settings.pb>
+用法: python3 build_genn_v314.py <源 settings.pb> <输出 settings.pb>
 """
 # 上游原作者：Minglink（无限一代至四代原作者）
 # 原项目：无限N代（dsh-infinite-gen-n）https://github.com/Minglink/dsh-infinite-gen-n
@@ -53,7 +53,7 @@ def jload(name):
 
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else '/sdcard/破甲/_work/settings.live.pb'
-    dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'settings.genn-v313.pb')
+    dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'settings.genn-v314.pb')
 
     base_inj = jload('05-模式注入-无限N代.json')      # 12 条共用
     mode_inj = jload('05b-模式注入-五模式.json')      # 5 条模式
