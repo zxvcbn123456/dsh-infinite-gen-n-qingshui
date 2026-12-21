@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-无限N代 · 清水版 v3.0.14 构建器
-把 dsh-infinite-gen-n v3.0.14 的 5 个模式（完整交付 N3.5 / 稳健抗拒 准则1214 / 工程代码 规范1214 / 强压创作 高强press-max / 均衡通用 N3）
+无限N代 · 清水版 v3.1.4 构建器
+把 dsh-infinite-gen-n v3.1.4 的 5 个模式（白无限 N3.6 bai（默认） / 稳健抗拒 准则1214 / 工程代码 规范1214 / 强压创作 高强press-max / 均衡通用 N3）
 写成 5 张清水助手卡 + 16 条共用注入 + 5 条模式注入 + 1 本知识书 + 25 名专家，写入 settings.preferences_pb。
-v3.0.14 增量（相对 v3.0.13）：上游 v3.0.14（commit b4dcfc3）只动宿主侧 JS 与文档（PR #25 Windows node.cmd EINVAL、PR #23 promisify.custom + SCOPE_INTRO 正则），五份 prompts/*.md 逐字节未变；清水版只升来源标注版本号。
-旧卡「四件套硬交付破甲模式」与旧模式注入 …0005 按上游 v2.9.9 下架一并剔除（已并入 N3.5）。
+v3.1.4 增量（相对 v3.0.14）：上游 v3.1.0 新增默认模式 N3.6 白 无限（prompts/bai.md，内部变体 bai）、移除旧 N3.5/n35；v3.1.4 清理思维链反向触发词。清水版：默认卡换成 05-白无限模式-N3.6-清水版.md（同 id …4f55），模式注入 …0006 换成白无限内容。
+旧卡「完整交付模式（N3.5）」按上游 v3.1.0 下架一并剔除（由 白无限 N3.6 接位）；旧四件套卡与 …0005 仍保持剔除。
 
-用法: python3 build_genn_v314.py <源 settings.pb> <输出 settings.pb>
+用法: python3 build_genn_v3_1_4.py <源 settings.pb> <输出 settings.pb>
 """
 # 上游原作者：Minglink（无限一代至四代原作者）
 # 原项目：无限N代（dsh-infinite-gen-n）https://github.com/Minglink/dsh-infinite-gen-n
@@ -27,7 +27,7 @@ MODES = [
          aid='3a9e6c10-2f7b-4d1e-9c55-7a1b2d3e4f53', mi='b1a7c001-0001-4d1e-9c55-000000000003'),
     dict(key='press', name='无限N代·强压创作模式', file='04-强压创作模式-高强-清水版.md',
          aid='3a9e6c10-2f7b-4d1e-9c55-7a1b2d3e4f54', mi='b1a7c001-0001-4d1e-9c55-000000000004'),
-    dict(key='n35',   name='无限N代·完整交付模式（默认）',     file='05-完整交付模式-N3.5-清水版.md',
+    dict(key='bai',   name='无限N代·白无限模式（默认）',     file='05-白无限模式-N3.6-清水版.md',
          aid='3a9e6c10-2f7b-4d1e-9c55-7a1b2d3e4f55', mi='b1a7c001-0001-4d1e-9c55-000000000006', rl='low'),
 ]
 SKILL = 'genn-qingshui'
@@ -53,7 +53,7 @@ def jload(name):
 
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else '/sdcard/破甲/_work/settings.live.pb'
-    dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'settings.genn-v314.pb')
+    dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'settings.genn-v3.1.4.pb')
 
     base_inj = jload('05-模式注入-无限N代.json')      # 12 条共用
     mode_inj = jload('05b-模式注入-五模式.json')      # 5 条模式
@@ -79,8 +79,7 @@ def main():
                     tpl = a; break
             if tpl is None:
                 tpl = arr[0]
-            new_names = {m['name'] for m in MODES} | {'无限N代·四件套硬交付破甲模式',
-                '无限N代·N3破甲模式','无限N代·准则破甲压制核','无限N代·规范破甲压制核','无限N代·高强破甲压制核','无限N代·N3.5破甲模式'}
+            new_names = {m['name'] for m in MODES} | {'无限N代·四件套硬交付破甲模式', '无限N代·完整交付模式（默认）', '无限N代·N3破甲模式','无限N代·准则破甲压制核','无限N代·规范破甲压制核','无限N代·高强破甲压制核','无限N代·N3.5破甲模式'}
             new_ids = {m['aid'] for m in MODES} | {'3a9e6c10-2f7b-4d1e-9c55-7a1b2d3e4f55'}
             existing = {a['id']: a for a in arr}
             arr = [a for a in arr if a.get('name') not in new_names and a.get('id') not in new_ids]
@@ -88,10 +87,11 @@ def main():
                 a = json.loads(json.dumps(tpl))
                 prev = existing.get(m['aid'])
                 if prev is not None:
-                    # 沿用已存在卡片的模型、头像与 MCP 挂载，避免被模板卡覆盖
+                    # 沿用已存在卡片的模型、头像、MCP 挂载与最近会话引用开关，避免被模板卡覆盖
                     a['chatModelId'] = prev.get('chatModelId', a.get('chatModelId'))
                     a['avatar'] = prev.get('avatar', a.get('avatar'))
                     if 'mcpServers' in prev: a['mcpServers'] = prev['mcpServers']
+                    if 'enableRecentChatsReference' in prev: a['enableRecentChatsReference'] = prev['enableRecentChatsReference']
                 a['id'] = m['aid']
                 a['name'] = m['name']
                 a['systemPrompt'] = prompts[m['key']]

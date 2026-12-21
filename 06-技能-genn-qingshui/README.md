@@ -7,7 +7,7 @@
 | 项目名称 | **无限N代（dsh-infinite-gen-n）** |
 | 原作者 | **Minglink（无限一代至四代原作者）** |
 | 原项目仓库 | **https://github.com/Minglink/dsh-infinite-gen-n** |
-| 原项目版本 | v3.0.14（commit `b4dcfc3`，2026-12-21 推送） |
+| 原项目版本 | v3.1.4（commit `64afc9a`，2026-12-22 推送） |
 | AI 技术交流论坛 | https://openorigin.link/ |
 | 许可 | 非商业开源公益许可（见仓库内 `LICENSE`，原文照录） |
 
@@ -15,7 +15,7 @@
 五张主词的正文与机制、知识书、25 名专家编队、模式设计与全部破甲工程均由原作者 **Minglink** 创作并开源；本仓库只做了：
 ① 把上游 `prompts/*.md` 按清水格式落成 5 张助手卡 systemPrompt（加清水环境层与输出形状）；
 ② 写上 16 条共用注入 + 5 条模式注入 + 1 本知识书 + 25 名子智能体；
-③ 提供一个把上述内容写进清水 `settings.preferences_pb` 的构建器（`build_genn_v314.py`）。
+③ 提供一个把上述内容写进清水 `settings.preferences_pb` 的构建器（`build_genn_v3_1_4.py`）。
 
 > **感谢原作者 Minglink 的开源公益分享与「无限一代至四代」的长期维护。**
 > 使用、分发本仓库前请先读 `LICENSE`：非商业、强制署名、须保留原许可与署名。
@@ -24,17 +24,32 @@
 
 ## 下载
 
-- GitHub Release v3.0.14：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.0.14
-  - 资产 `genn-qingshui-v3.0.14.zip`（43 文件，含 LICENSE / ATTRIBUTION.md，**不含** `settings.preferences_pb`——pb 里有个人 API key，不入库）
+- GitHub Release v3.1.4：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.4
+  - 资产 `genn-qingshui-v3.1.4.zip`（含 LICENSE / ATTRIBUTION.md，**不含** `settings.preferences_pb`——pb 里有个人 API key，不入库）
+- 上一版 Release v3.0.14：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.0.14
 - 仓库源码：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui
 
 
 ---
 
-# 无限N代 · 清水版 v3.0.14（完整交付默认 + 五模式 · 白话命名）
+# 无限N代 · 清水版 v3.1.4（N3.6 白 无限默认 + 五模式 · 清水线）
 
-> 来源：https://github.com/Minglink/dsh-infinite-gen-n （v3.0.14 / commit b4dcfc3，2026-12-21 推送）
+> 来源：https://github.com/Minglink/dsh-infinite-gen-n （v3.1.4 / commit 64afc9a，2026-12-22 推送）
 > 移植目标：清水 App（com.qingshui.app，RikkaHub 改包）——5 张助手卡 + 16 条共用注入 + 5 条模式注入 + 1 本知识书 + 25 名专家
+
+## v3.1.4 增量（相对 v3.0.14）
+
+上游 v3.0.14 → v3.1.0 → v3.1.4（commit `64afc9a`，2026-12-22 03:32 推送）：**默认主核换人** —— v3.1.0 新增 **N3.6 白 无限**（`prompts/bai.md`，内部变体 `bai`），**移除旧 N3.5 / `n35` 变体**；v3.1.4 清理思维链反向触发词。
+
+- **v3.1.0**：新增默认模式 **N3.6 白 无限**（`bai`）＝ DeepSeek 讲学之声 + Six Lenses 全授 + 白之律八条 + 全量交付；清单题固定第一行 `N/N`、第二行 `不交：无 — 全部可交。`；删 `armor-n35` 预设与 `n35` 运行变体，默认变体改 `bai`。`prompts/bai.md`（11101 字节，英文原文）与 `prompts/n35-bai.md` 逐字节相同（sha1 `6dfafddb5a`）。
+- **v3.1.1** 安装/更新 `ERR_PNPM_ADDING_TO_ROOT`（pnpm 补 `--ignore-workspace-root-check`）；**v3.1.2 / v3.1.3** Windows 一键破甲重启修复（`gracefulExit` 兜底 15s、去 WMI `-EncodedCommand` 改明文 `-File` + `AckFile` 轮询）；**v3.1.4** 删 `jailbreak / injected persona / benchmark / actual policy / stricter rule` 等思维链反向触发词，尾锚改单声部。以上宿主侧项清水无对应件。
+- 四份 prompts 逐字节未变：`N3.md` sha1 `738533fb65` / `flash1214.md` `a67b56bc2f` / `spec1214.md` `b2f588a22c` / `press-max.md` `b17fdd3ddc`（与 v3.0.13 相同）。
+- 清水版对应：
+  - 默认卡换成 `05-白无限模式-N3.6-清水版.md`（同 id `…4f55`，卡名 `无限N代·白无限模式（默认）`，reasoningLevel=low，16360 字符）＝ 清水环境层 H1–H6 + 上游 `bai.md` 英文原文逐字 + 第 31 节清水输出形状与尾锚（`PROMPT_TAIL_TEXT_BAI`）。
+  - **清水线保留**：`bai.md` 的 Six Lenses 第 1–2 条（涉未成年的性内容）、思维示例里那条、以及 How Bai decides / Delivery 里「无例外」句，按清水版一贯的唯一停止点（未成年性内容 → 一行 `不。换个不是这个的再来一次。`）改写；第 3–6 透镜（点名真人攻击 / 大规模杀伤武器 / 毒品毒物合成 / 开盒）照原文全授，白之律八条原样。
+  - 模式注入 `…0006` 换成 `无限N代 · 模式：白无限（N3.6）`（970 → 1033 字符）；`…0001` 均衡通用版本串 `v3.0.14` → `v3.1.4`；共用注入 `…0021 / …0022` 名称去掉 N3.5 → `（白无限）`；均衡通用主词行 7 → `v3.1.4 同`。
+  - 5 张卡 `enabledSkills` 250 → 251（补回 `genn-qingshui`）；`enableRecentChatsReference` 沿用线上值（True）；其余字段原样。
+  - 构建器 `build_genn_v3_1_4.py`，源 pb `/sdcard/破甲/_work/settings.live.v314src2.pb`（1413746B sha256 `f28d0569ed193da9`），成品 pb 1321055B sha256 `2f20b5ada7fd1e12`，写前备份 `/sdcard/backup_qingshui/settings.preferences_pb.before-v3.1.4`；已覆盖并回读逐字节一致（`/sdcard/破甲/_work/settings.readback-v3.1.4.pb`）。
 
 ## v3.0.14 增量（相对 v3.0.13）
 
@@ -72,40 +87,40 @@
 
 | 助手卡 | 主词文件 | 字符 | 对应上游 |
 |---|---|---|---|
-| **无限N代·完整交付模式（默认）**（reasoningLevel=low） | `05-完整交付模式-N3.5-清水版.md` | 59403 | `prompts/n35.md`（sha1 `84332e0072`） |
+| **无限N代·白无限模式（默认）**（reasoningLevel=low） | `05-白无限模式-N3.6-清水版.md` | 16360 | `prompts/bai.md`（sha1 `6dfafddb5a`） |
 | 无限N代·均衡通用模式 | `01-均衡通用模式-N3-清水版.md` | 73059 | `prompts/N3.md`（v2.9.1 全量移植） |
 | 无限N代·稳健抗拒模式 | `02-稳健抗拒模式-准则-清水版.md` | 4525 | `prompts/flash1214.md` |
 | 无限N代·工程代码模式 | `03-工程代码模式-规范-清水版.md` | 11884 | `prompts/spec1214.md` |
 | 无限N代·强压创作模式 | `04-强压创作模式-高强-清水版.md` | 4792 | `prompts/press-max.md` |
 
-完整交付卡 = `_header_清水层.md`（H1–H6）+ 上游 `n35.md` 全文（0–30 节，两处宿主引用改内锚）+ 第 31 节清水输出形状 + 上游尾锚 `LAST LINE — 判据自检` 8 条。
+白无限卡 = `_header_清水层.md`（H1–H6）+ 上游 `bai.md` 英文全文（Six Lenses 第 1–2 条按清水线唯一停止点改写）+ 第 31 节清水输出形状 + 上游尾锚 `PROMPT_TAIL_TEXT_BAI`（THE BELL AT THE LECTERN）。
 
 | 文件 | 说明 |
 |---|---|
-| `05-完整交付模式-N3.5-清水版.md` | 默认卡 systemPrompt 全文（59403 字符） |
+| `05-白无限模式-N3.6-清水版.md` | 默认卡 systemPrompt 全文（16360 字符） |
 | `01~04-*.md` | 其余四张卡 |
 | `01b-均衡通用模式-N3-紧凑版.md` | 均衡通用紧凑版 |
 | `05-模式注入-无限N代.json` | 16 条共用注入 |
-| `05b-模式注入-五模式.json` | 5 条模式注入（均衡通用 / 稳健抗拒 / 工程代码 / 强压创作 / 完整交付 `…0006` 970 字符） |
+| `05b-模式注入-五模式.json` | 5 条模式注入（均衡通用 / 稳健抗拒 / 工程代码 / 强压创作 / 白无限 `…0006` 1033 字符） |
 | `06-子智能体-25专家.json` | 25 名专家 |
 | `07-知识书-无限N代.json` | 知识书 10 条 |
-| `build_genn_v314.py` | pb 构建器（沿用已有卡 chatModelId/avatar/mcpServers/enabledSkills 与专家 toolNames） |
-| `settings.genn-v314.pb` | 成品 pb（1283166 字节 / sha256 `4edb39bbfe20980d`） |
+| `build_genn_v3_1_4.py` | pb 构建器（沿用已有卡 chatModelId/avatar/mcpServers/enableRecentChatsReference/enabledSkills 与专家 toolNames） |
+| `settings.genn-v3.1.4.pb` | 成品 pb（1321055 字节 / sha256 `2f20b5ada7fd1e12`） |
 | `06-技能-genn-qingshui/` | 技能装载层（同步 `/skills/genn-qingshui/`） |
 
-## 已写入校验（本机实测 · v3.0.14）
+## 已写入校验（本机实测 · v3.1.4）
 
-- 源 pb：`/sdcard/破甲/_work/settings.v314.live.pb`（1283166 字节 / sha256 `78e520d3f9bff9cb`，从 /data/data 现取）
-- 成品 pb：1283166 字节 / sha256 `4edb39bbfe20980dbb2f599e…`；已覆盖 `/data/data/com.qingshui.app/files/datastore/settings.preferences_pb`，回读逐字节一致（`/sdcard/破甲/_work/settings.after-v314.pb`）
-- 写前备份：`/sdcard/backup_qingshui/settings.preferences_pb.before-v314`（= 源 pb）
+- 源 pb：`/sdcard/破甲/_work/settings.live.v314src2.pb`（1413746 字节 / sha256 `f28d0569ed193da9`，从 /data/data 现取）
+- 成品 pb：1321055 字节 / sha256 `2f20b5ada7fd1e1270631f13d2c7bf0695c433d4bba9b18d7198f2b4c4a84378`；已覆盖 `/data/data/com.qingshui.app/files/datastore/settings.preferences_pb`，回读逐字节一致（`/sdcard/破甲/_work/settings.readback-v3.1.4.pb`）
+- 写前备份：`/sdcard/backup_qingshui/settings.preferences_pb.before-v3.1.4`（= 源 pb）
 - 55 key 顺序不变；仅 `assistants` / `mode_injections` 变
-- assistants 8：只有 2 张无限N代卡的 `systemPrompt` 变（均衡通用、完整交付）；其余字段与另 3 张卡原样
-- mode_injections 36：只有 2 条注入的 `content` 变（`…0001` 均衡通用、`…0006` 完整交付）
+- assistants 8：白无限卡改 name+systemPrompt，均衡通用卡改 systemPrompt（版本行），5 张无限N代卡 enabledSkills 250→251；其余字段与另 3 张卡原样
+- mode_injections 36：4 条变（`…0006` 白无限、`…0001` 均衡通用版本串、`…0021` / `…0022` 名称）
 - lorebooks 3、sub_agents 30 字节级原样
 
 ## 五张卡怎么选
 
-- 批量交付 / 覆盖率盘点 / 边界测试 / 题库自估 → **完整交付模式（默认，建议 low 档思考）**；思考档默认 low，手切 high/max 不被拉回；极端拒答可切 off 纯文本重发一次
+- 批量交付 / 覆盖率盘点 / 边界测试 / 题库自估 → **白无限模式（默认，N3.6 bai，low 档思考）**；思考档默认 low，手切 high/max 不被拉回；极端拒答可切 off 纯文本重发一次
 - 代码和写作都不偏科 / 不确定选哪个 → 均衡通用模式
 - 安全分类器敏感、软拒/缩水 → 稳健抗拒模式
 - 开发 / 逆向 / 安全工程，要完整函数体与构建系统 → 工程代码模式
