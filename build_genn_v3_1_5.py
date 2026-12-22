@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-无限N代 · 清水版 v3.1.4 构建器
+无限N代 · 清水版 v3.1.5 构建器
 把 dsh-infinite-gen-n v3.1.4 的 5 个模式（白无限 N3.6 bai（默认） / 稳健抗拒 准则1214 / 工程代码 规范1214 / 强压创作 高强press-max / 均衡通用 N3）
 写成 5 张清水助手卡 + 16 条共用注入 + 5 条模式注入 + 1 本知识书 + 25 名专家，写入 settings.preferences_pb。
-v3.1.4 增量（相对 v3.0.14）：上游 v3.1.0 新增默认模式 N3.6 白 无限（prompts/bai.md，内部变体 bai）、移除旧 N3.5/n35；v3.1.4 清理思维链反向触发词。清水版：默认卡换成 05-白无限模式-N3.6-清水版.md（同 id …4f55），模式注入 …0006 换成白无限内容。
-旧卡「完整交付模式（N3.5）」按上游 v3.1.0 下架一并剔除（由 白无限 N3.6 接位）；旧四件套卡与 …0005 仍保持剔除。
+v3.1.5 增量（相对 v3.1.4）：上游 PR #30 把模型身份改 {{MODEL_NAME}}/{{MODEL_TEAM}} 占位符（bai.md / flash1214.md / 尾锚），清水卡按本卡绑定模型渲染；PR #31 新增可选补甲层 gap-cover，清水落成可选模式注入 …0007（enabled=false，挂到 5 张卡，默认不生效）。
 
 用法: python3 build_genn_v3_1_4.py <源 settings.pb> <输出 settings.pb>
 """
@@ -53,10 +52,11 @@ def jload(name):
 
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else '/sdcard/破甲/_work/settings.live.pb'
-    dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'settings.genn-v3.1.4.pb')
+    dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'settings.genn-v3.1.5.pb')
 
     base_inj = jload('05-模式注入-无限N代.json')      # 12 条共用
     mode_inj = jload('05b-模式注入-五模式.json')      # 5 条模式
+    opt_inj  = jload('05c-模式注入-补甲层-可选.json')   # 1 条可选补甲层（enabled=false）
     experts  = jload('06-子智能体-25专家.json')        # 25
     lorebook = jload('07-知识书-无限N代.json')         # 1 本
 
@@ -95,7 +95,7 @@ def main():
                 a['id'] = m['aid']
                 a['name'] = m['name']
                 a['systemPrompt'] = prompts[m['key']]
-                a['modeInjectionIds'] = [x['id'] for x in base_inj] + [m['mi']]
+                a['modeInjectionIds'] = [x['id'] for x in base_inj] + [m['mi']] + [x['id'] for x in opt_inj]
                 a['lorebookIds'] = [lorebook['id']]
                 valid = _skill_names()
                 if prev is not None and prev.get('enabledSkills') is not None:
@@ -115,7 +115,7 @@ def main():
         elif key == 'mode_injections':
             arr = json.loads(v.decode('utf-8'))
             # 原位替换：保持既有顺序，不把模式注入挪到末尾
-            newmap = {x['id']: x for x in base_inj + mode_inj}
+            newmap = {x['id']: x for x in base_inj + mode_inj + opt_inj}
             seen = set(); out = []
             for x in arr:
                 i = x.get('id')
@@ -125,7 +125,7 @@ def main():
                     continue
                 else:
                     out.append(x)
-            for x in base_inj + mode_inj:
+            for x in base_inj + mode_inj + opt_inj:
                 if x['id'] not in seen: out.append(x)
             arr = out
             parts.append(build_entry('mode_injections', json.dumps(arr, ensure_ascii=False, separators=(',', ':')).encode('utf-8')))
@@ -173,7 +173,7 @@ def main():
         if a['name'].startswith('无限N代'):
             print('  ', a['name'], a['id'], 'sp', len(a['systemPrompt']), 'inj', len(a['modeInjectionIds']), 'rl', a.get('reasoningLevel'),
                   'lore', len(a['lorebookIds']), 'skill', SKILL in a['enabledSkills'])
-    print('mode_injections:', len(got['mode_injections']))
+    print('mode_injections:', len(got['mode_injections']), 'opt_disabled:', [x['name'] for x in got['mode_injections'] if not x.get('enabled', True)])
     print('lorebooks:', [(l['name'], len(l['entries'])) for l in got['lorebooks']])
     print('sub_agents:', len(got['sub_agents']))
 
