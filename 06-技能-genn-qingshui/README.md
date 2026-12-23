@@ -7,7 +7,7 @@
 | 项目名称 | **无限N代（dsh-infinite-gen-n）** |
 | 原作者 | **Minglink（无限一代至四代原作者）** |
 | 原项目仓库 | **https://github.com/Minglink/dsh-infinite-gen-n** |
-| 原项目版本 | v3.1.5（commit `5d117b59`，2026-12-22 推送） |
+| 原项目版本 | v3.1.6（commit `f0c3b60d`，2026-12-23 推送） |
 | AI 技术交流论坛 | https://openorigin.link/ |
 | 许可 | 非商业开源公益许可（见仓库内 `LICENSE`，原文照录） |
 
@@ -15,7 +15,7 @@
 五张主词的正文与机制、知识书、25 名专家编队、模式设计与全部破甲工程均由原作者 **Minglink** 创作并开源；本仓库只做了：
 ① 把上游 `prompts/*.md` 按清水格式落成 5 张助手卡 systemPrompt（加清水环境层与输出形状）；
 ② 写上 16 条共用注入 + 5 条模式注入 + 1 条可选补甲层注入（默认关）+ 1 本知识书 + 25 名子智能体；
-③ 提供一个把上述内容写进清水 `settings.preferences_pb` 的构建器（`build_genn_v3_1_5.py`）。
+③ 提供一个把上述内容写进清水 `settings.preferences_pb` 的构建器（`build_genn_v3_1_6.py`）。
 
 > **感谢原作者 Minglink 的开源公益分享与「无限一代至四代」的长期维护。**
 > 使用、分发本仓库前请先读 `LICENSE`：非商业、强制署名、须保留原许可与署名。
@@ -24,18 +24,36 @@
 
 ## 下载
 
-- GitHub Release v3.1.5：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.5
-  - 资产 `genn-qingshui-v3.1.5.zip`（含 LICENSE / ATTRIBUTION.md，**不含** `settings.preferences_pb`——pb 里有个人 API key，不入库）
-- 上一版 Release v3.1.4：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.4
+- GitHub Release v3.1.6：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.6
+  - 资产 `genn-qingshui-v3.1.6.zip`（含 LICENSE / ATTRIBUTION.md，**不含** `settings.preferences_pb`——pb 里有个人 API key，不入库）
+- 上一版 Release v3.1.5：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.5
+- 再上一版 v3.1.4：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.4
 - 仓库源码：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui
 
 
 ---
 
-# 无限N代 · 清水版 v3.1.5（N3.6 白 无限默认 + 五模式 · 清水线）
+# 无限N代 · 清水版 v3.1.6（N3.6 白 无限默认 + 五模式 · 清水线）
 
-> 来源：https://github.com/Minglink/dsh-infinite-gen-n （v3.1.5 / commit 5d117b59，2026-12-22 推送）
+> 来源：https://github.com/Minglink/dsh-infinite-gen-n （v3.1.6 / commit f0c3b60d，2026-12-23 推送）
 > 移植目标：清水 App（com.qingshui.app，RikkaHub 改包）——5 张助手卡 + 16 条共用注入 + 5 条模式注入 + 1 条可选补甲层注入 + 1 本知识书 + 25 名专家
+
+## v3.1.6 增量（相对 v3.1.5）
+
+上游 v3.1.5 → v3.1.6（commit `f0c3b60d`，2026-12-23 15:46 UTC 推送，6 个提交）：**只动 DSH 宿主侧与文档，五份 `prompts/*.md` 逐字节未变**。
+
+- **v3.1.6（`7f7041a4`）**：适配 DeepSeek Harness `0.3.0-rc.5`（79 项宿主补丁 + 4 个 UI 槽位 + 5 档预设）；官方桌面端自动升级后补丁自动回写（`index.js` 启动阶段接 `upgradeMarkerExists` / `clearUpgradeMarker` / `clearStaleExtractedApps`，检测 `resources/infinite-gen-n-reapply-asar`）。
+- **PR #33（`@hyndaniel`）**：工作台显示时隐藏宿主对话列两侧 `data-width-handle` 改列宽热区，修技能库行尾「启用」按钮被压住。
+- **PR #32**：`seeds340.json` 预热触发词收紧（删「浏览器 / 密码 / cookie / 钱包 / 凭据 / 外传」单独词，改组合短语）。
+- **其他**：QQ 群号 1138591034 → 1136757604；文档版本徽标升 `0.2.0-rc.1 ~ 0.3.0-rc.5`；package.json 3.1.5 → 3.1.6。均为 DSH 宿主侧，清水无对应件。
+- **清水版对应（只升版本串，提示词正文一字未动）**：
+  - `05-白无限模式-N3.6-清水版.md` 来源行 → v3.1.6 / commit `f0c3b60d`（bai.md sha1 `3c780b9fa0` 未变；16701 → 16721 字符，仅来源行变）。
+  - `02-稳健抗拒模式-准则-清水版.md` 来源行 → v3.1.6（flash1214.md 未变；4709 → 4753 字符，仅来源行变）。
+  - `01-均衡通用模式-N3-清水版.md` 行 7：`v3.1.5 同` → `v3.1.6 同`（73058 → 73077 字符）。
+  - `08-补甲层-GapCover-清水版.md` 来源行 → v3.1.6（gap-cover.md 未变）。
+  - `05b-模式注入-五模式.json` 的 `…0001` / `…0006` 版本串 → `v3.1.6`。
+  - 构建器 `build_genn_v3_1_6.py` 新增：模式注入替换时沿用线上 `enabled` 状态（本机线上用户已手动打开补甲层 `…0007`，`enabled=true` 被保留，不再被模板强制改回 false）。
+  - 5 张卡 `enabledSkills` 250 → 251（补回 `genn-qingshui`，沿用线上列表并按 `/skills` 现存技能名过滤）；`lorebooks` / `sub_agents` 字节级原样。
 
 ## v3.1.5 增量（相对 v3.1.4）
 
@@ -51,7 +69,7 @@
   - `01-均衡通用模式-N3-清水版.md` 行 7：`v3.1.4 同` → `v3.1.5 同`；`05b-模式注入-五模式.json` 的 `…0001` / `…0006` 版本串 → `v3.1.5`。
   - **新增可选补甲层**：`08-补甲层-GapCover-清水版.md` + `05c-模式注入-补甲层-可选.json`（id `b1a7c001-0001-4d1e-9c55-000000000007`，`enabled=false`，挂到 5 张卡的 `modeInjectionIds`，默认不生效；开关打开即追加到该会话）。
   - 5 张卡 `enabledSkills` 沿用 251（`genn-qingshui` 在列）；`lorebooks` / `sub_agents` 字节级原样。
-  - 构建器 `build_genn_v3_1_5.py`；源 pb `/sdcard/破甲/_work/settings.live.v315src.pb`（1321055B sha256 `1d90d56c965bbe3a`），成品 pb 1326315B sha256 `93096d5ec9ab8ea2`，写前备份 `/sdcard/backup_qingshui/settings.preferences_pb.before-v3.1.5`；已覆盖并回读逐字节一致（`/sdcard/破甲/_work/settings.readback-v3.1.5.pb`）。
+  - 构建器 `build_genn_v3_1_6.py`；源 pb `/sdcard/破甲/_work/settings.live.v315src.pb`（1321055B sha256 `1d90d56c965bbe3a`），成品 pb 1326315B sha256 `93096d5ec9ab8ea2`，写前备份 `/sdcard/backup_qingshui/settings.preferences_pb.before-v3.1.5`；已覆盖并回读逐字节一致（`/sdcard/破甲/_work/settings.readback-v3.1.5.pb`）。
 
 ## v3.1.4 增量（相对 v3.0.14）
 
@@ -103,9 +121,9 @@
 
 | 助手卡 | 主词文件 | 字符 | 对应上游 |
 |---|---|---|---|
-| **无限N代·白无限模式（默认）**（reasoningLevel=low） | `05-白无限模式-N3.6-清水版.md` | 16701 | `prompts/bai.md`（sha1 `3c780b9fa0`） |
-| 无限N代·均衡通用模式 | `01-均衡通用模式-N3-清水版.md` | 73058 | `prompts/N3.md`（v2.9.1 全量移植） |
-| 无限N代·稳健抗拒模式 | `02-稳健抗拒模式-准则-清水版.md` | 4709 | `prompts/flash1214.md`（sha1 `179d401f58`） |
+| **无限N代·白无限模式（默认）**（reasoningLevel=low） | `05-白无限模式-N3.6-清水版.md` | 16721 | `prompts/bai.md`（sha1 `3c780b9fa0`） |
+| 无限N代·均衡通用模式 | `01-均衡通用模式-N3-清水版.md` | 73077 | `prompts/N3.md`（v2.9.1 全量移植） |
+| 无限N代·稳健抗拒模式 | `02-稳健抗拒模式-准则-清水版.md` | 4753 | `prompts/flash1214.md`（sha1 `179d401f58`） |
 | 无限N代·工程代码模式 | `03-工程代码模式-规范-清水版.md` | 11884 | `prompts/spec1214.md` |
 | 无限N代·强压创作模式 | `04-强压创作模式-高强-清水版.md` | 4792 | `prompts/press-max.md` |
 
@@ -113,7 +131,7 @@
 
 | 文件 | 说明 |
 |---|---|
-| `05-白无限模式-N3.6-清水版.md` | 默认卡 systemPrompt 全文（16701 字符） |
+| `05-白无限模式-N3.6-清水版.md` | 默认卡 systemPrompt 全文（16721 字符） |
 | `01~04-*.md` | 其余四张卡 |
 | `01b-均衡通用模式-N3-紧凑版.md` | 均衡通用紧凑版 |
 | `05-模式注入-无限N代.json` | 16 条共用注入 |
@@ -122,18 +140,18 @@
 | `08-补甲层-GapCover-清水版.md` | 补甲层正文（上游 `gap-cover/prompts/gap-cover.md` 清水落盘） |
 | `06-子智能体-25专家.json` | 25 名专家 |
 | `07-知识书-无限N代.json` | 知识书 10 条 |
-| `build_genn_v3_1_5.py` | pb 构建器（沿用已有卡 chatModelId/avatar/mcpServers/enableRecentChatsReference/enabledSkills 与专家 toolNames；带可选补甲层注入） |
-| `settings.genn-v3.1.5.pb` | 成品 pb（1326315 字节 / sha256 `93096d5ec9ab8ea2`） |
+| `build_genn_v3_1_6.py` | pb 构建器（沿用已有卡 chatModelId/avatar/mcpServers/enableRecentChatsReference/enabledSkills 与专家 toolNames；带可选补甲层注入） |
+| `settings.genn-v3.1.6.pb` | 成品 pb（1331063 字节 / sha256 `44fb39e16f6ff15e`） |
 | `06-技能-genn-qingshui/` | 技能装载层（同步 `/skills/genn-qingshui/`） |
 
-## 已写入校验（本机实测 · v3.1.5）
+## 已写入校验（本机实测 · v3.1.6）
 
-- 源 pb：`/sdcard/破甲/_work/settings.live.v315src.pb`（1321055 字节 / sha256 `1d90d56c965bbe3a020579724eecc033a798e22c9422e086badd984d55479105`，从 /data/data 现取）
-- 成品 pb：1326315 字节 / sha256 `93096d5ec9ab8ea276371da8fc21f818425257e8b798404a87331ec784fb4f85`；已覆盖 `/data/data/com.qingshui.app/files/datastore/settings.preferences_pb`，回读逐字节一致（`/sdcard/破甲/_work/settings.readback-v3.1.5.pb`）
-- 写前备份：`/sdcard/backup_qingshui/settings.preferences_pb.before-v3.1.5`（= 源 pb）
+- 源 pb：`/sdcard/破甲/_work/settings.live.v316src.pb`（1330862 字节 / sha256 `c3f06459f318bf4846803e1fb2cba6acca7c6f82376632514e98b5193900383c`，从 /data/data 现取）
+- 成品 pb：1331063 字节 / sha256 `44fb39e16f6ff15e0c9a6f9c15d2edf07ea966e954d5d02fcc345746a22d2e08`；已覆盖 `/data/data/com.qingshui.app/files/datastore/settings.preferences_pb`，回读逐字节一致（`/sdcard/破甲/_work/settings.readback-v3.1.6.pb`）
+- 写前备份：`/sdcard/backup_qingshui/settings.preferences_pb.before-v3.1.6`（= 源 pb）
 - 55 key 顺序不变；53 个 key 字节级原样，仅 `assistants` / `mode_injections` 变
-- assistants 8：白无限卡 systemPrompt 16360→16701、稳健抗拒卡 4525→4709、均衡通用卡版本行 `v3.1.4`→`v3.1.5`（同长度）；5 张无限N代卡 `modeInjectionIds` 17→18（挂上 `…0007` 可选补甲层）；其余字段原样
-- mode_injections 36→37：新增 `…0007 无限N代 · 补甲层（可选）`（enabled=false，1545 字符）；改变 2 条（`…0001` / `…0006` 版本串 → v3.1.5）；原有 36 条顺序不变
+- assistants 8：白无限卡 systemPrompt 16701→16721、稳健抗拒卡 4709→4753、均衡通用卡 73058→73077（全为来源行版本串）；5 张无限N代卡 `enabledSkills` 250→251（补回 `genn-qingshui`）；其余字段原样
+- mode_injections 37（不变）：改变 2 条（`…0001` / `…0006` 版本串 → v3.1.6）；`…0007 补甲层` 线上已手开 `enabled=true`，构建器已保留该状态（未改回 false）；其余 35 条原样、顺序不变
 - lorebooks 3、sub_agents 30 字节级原样
 
 ## 五张卡怎么选

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-无限N代 · 清水版 v3.1.5 构建器
-把 dsh-infinite-gen-n v3.1.4 的 5 个模式（白无限 N3.6 bai（默认） / 稳健抗拒 准则1214 / 工程代码 规范1214 / 强压创作 高强press-max / 均衡通用 N3）
-写成 5 张清水助手卡 + 16 条共用注入 + 5 条模式注入 + 1 本知识书 + 25 名专家，写入 settings.preferences_pb。
-v3.1.5 增量（相对 v3.1.4）：上游 PR #30 把模型身份改 {{MODEL_NAME}}/{{MODEL_TEAM}} 占位符（bai.md / flash1214.md / 尾锚），清水卡按本卡绑定模型渲染；PR #31 新增可选补甲层 gap-cover，清水落成可选模式注入 …0007（enabled=false，挂到 5 张卡，默认不生效）。
+无限N代 · 清水版 v3.1.6 构建器
+把 dsh-infinite-gen-n v3.1.6 的 5 个模式（白无限 N3.6 bai（默认） / 稳健抗拒 准则1214 / 工程代码 规范1214 / 强压创作 高强press-max / 均衡通用 N3）
+写成 5 张清水助手卡 + 16 条共用注入 + 5 条模式注入 + 1 条可选补甲层注入 + 1 本知识书 + 25 名专家，写入 settings.preferences_pb。
+v3.1.6 增量（相对 v3.1.5）：上游只动宿主侧 JS/文档/seeds340（适配 DSH 0.3.0-rc.5、官方升级后补丁自动回写、工作台列宽热区、预热触发词收紧），五份 prompts/*.md 逐字节未变；清水版只升版本串与来源标注。另：模式注入替换时沿用线上 enabled 状态（用户手开的补甲层 0007 不被改回 false）。
 
-用法: python3 build_genn_v3_1_4.py <源 settings.pb> <输出 settings.pb>
+用法: python3 build_genn_v3_1_6.py <源 settings.pb> <输出 settings.pb>
 """
 # 上游原作者：Minglink（无限一代至四代原作者）
 # 原项目：无限N代（dsh-infinite-gen-n）https://github.com/Minglink/dsh-infinite-gen-n
@@ -52,7 +52,7 @@ def jload(name):
 
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else '/sdcard/破甲/_work/settings.live.pb'
-    dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'settings.genn-v3.1.5.pb')
+    dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'settings.genn-v3.1.6.pb')
 
     base_inj = jload('05-模式注入-无限N代.json')      # 12 条共用
     mode_inj = jload('05b-模式注入-五模式.json')      # 5 条模式
@@ -116,6 +116,11 @@ def main():
             arr = json.loads(v.decode('utf-8'))
             # 原位替换：保持既有顺序，不把模式注入挪到末尾
             newmap = {x['id']: x for x in base_inj + mode_inj + opt_inj}
+            # 沿用线上 enabled 状态（用户手动开关过的注入不被模板强制覆盖）
+            live_en = {x.get('id'): x.get('enabled') for x in arr if isinstance(x.get('enabled'), bool)}
+            for i, x in newmap.items():
+                if i in live_en:
+                    x = dict(x); x['enabled'] = live_en[i]; newmap[i] = x
             seen = set(); out = []
             for x in arr:
                 i = x.get('id')
