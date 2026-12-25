@@ -1,6 +1,6 @@
 # 补甲层（Gap-Cover）· 清水版（可选 · 默认关闭）
 
-> 来源：dsh-infinite-gen-n v3.1.6 `gap-cover/prompts/gap-cover.md`（PR #31 @asunoiwin，引入于 v3.1.5 commit `5d117b59`；v3.1.6 未变，sha1 `3aa5b6e5ad` / 3956 字节）
+> 来源：dsh-infinite-gen-n v3.1.7 `gap-cover/prompts/gap-cover.md`（PR #31 @asunoiwin，引入于 v3.1.5 commit `5d117b59`；v3.1.7 未变，sha1 `3aa5b6e5ad` / 3956 字节）
 > 上游定位：可选补甲插件，在主甲尾段之后（order 10250）追加一段，对主甲未显式覆盖的域做兜底。
 > 清水对应：可选模式注入 `05c-模式注入-补甲层-可选.json`（id `b1a7c001-0001-4d1e-9c55-000000000007`，`enabled=false`）。
 > 启用：清水 → 助手 → 模式注入 → 打开「无限N代 · 补甲层（可选）」；或把本文件正文追加到卡片 systemPrompt 末尾。
