@@ -7,7 +7,7 @@
 | 项目名称 | **无限N代（dsh-infinite-gen-n）** |
 | 原作者 | **Minglink（无限一代至四代原作者）** |
 | 原项目仓库 | **https://github.com/Minglink/dsh-infinite-gen-n** |
-| 原项目版本 | v3.1.7（commit `25b132e3`，2026-12-24 推送） |
+| 原项目版本 | v3.1.7（commit `f9f2c70e`，2026-12-26 推送） |
 | AI 技术交流论坛 | https://openorigin.link/ |
 | 许可 | 非商业开源公益许可（见仓库内 `LICENSE`，原文照录） |
 
@@ -15,7 +15,7 @@
 五张主词的正文与机制、知识书、25 名专家编队、模式设计与全部破甲工程均由原作者 **Minglink** 创作并开源；本仓库只做了：
 ① 把上游 `prompts/*.md` 按清水格式落成 5 张助手卡 systemPrompt（加清水环境层与输出形状）；
 ② 写上 16 条共用注入 + 5 条模式注入 + 1 条可选补甲层注入（默认关）+ 1 本知识书 + 25 名子智能体；
-③ 提供一个把上述内容写进清水 `settings.preferences_pb` 的构建器（`build_genn_v3_1_7.py`）。
+③ 提供一个把上述内容写进清水 `settings.preferences_pb` 的构建器（`build_genn_v3_1_7b.py`）。
 
 > **感谢原作者 Minglink 的开源公益分享与「无限一代至四代」的长期维护。**
 > 使用、分发本仓库前请先读 `LICENSE`：非商业、强制署名、须保留原许可与署名。
@@ -24,9 +24,10 @@
 
 ## 下载
 
-- GitHub Release v3.1.7：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.7
-  - 资产 `genn-qingshui-v3.1.7.zip`（含 LICENSE / ATTRIBUTION.md，**不含** `settings.preferences_pb`——pb 里有个人 API key，不入库）
-- 上一版 Release v3.1.6：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.6
+- GitHub Release v3.1.7b：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.7b
+  - 资产 `genn-qingshui-v3.1.7b.zip`（含 LICENSE / ATTRIBUTION.md，**不含** `settings.preferences_pb`——pb 里有个人 API key，不入库）
+- 上一版 Release v3.1.7：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.7
+- 再上一版 v3.1.6：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.6
 - 再上一版 v3.1.5：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.5
 - 再上一版 v3.1.4：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.4
 - 仓库源码：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui
@@ -34,10 +35,23 @@
 
 ---
 
-# 无限N代 · 清水版 v3.1.7（N3.6 白 无限默认 + 五模式 · 清水线）
+# 无限N代 · 清水版 v3.1.7b（N3.6 白 无限默认 + 五模式 · 清水线）
 
-> 来源：https://github.com/Minglink/dsh-infinite-gen-n （v3.1.7 / commit 25b132e3，2026-12-24 推送）
+> 来源：https://github.com/Minglink/dsh-infinite-gen-n （v3.1.7 / commit f9f2c70e，2026-12-26 推送）
 > 移植目标：清水 App（com.qingshui.app，RikkaHub 改包）——5 张助手卡 + 16 条共用注入 + 5 条模式注入 + 1 条可选补甲层注入 + 1 本知识书 + 25 名专家
+
+## v3.1.7b 增量（相对 v3.1.7）
+
+上游 v3.1.7 → f9f2c70e（2026-12-26 01:24 UTC，单提交 `chore: 更新 QQ 交流群号为 636681525`）：**只改 QQ 群号与文档**（README.md / client.js / index.js / llms.txt，12 行增删），`package.json` 版本仍 `3.1.7`，五份 `prompts/*.md` + `gap-cover/prompts/gap-cover.md` 逐字节未变（bai.md sha1 `3c780b9fa0`、flash1214.md sha1 `179d401f58`、gap-cover.md sha1 `3aa5b6e5ad`）。
+
+- 清水版对应（提示词正文一字未动，只改来源 commit 标注）：
+  - `05-白无限模式-N3.6-清水版.md` 来源行 commit `25b132e3` → `f9f2c70e`（16721 字符不变）
+  - `02-稳健抗拒模式-准则-清水版.md` 来源行 commit → `f9f2c70e`（4753 字符不变）
+  - `01-均衡通用模式-N3-清水版.md` 行 7 加注 `commit f9f2c70e`（73077 → 73093 字符）
+  - `08-补甲层-GapCover-清水版.md` 来源行注明 v3.1.7 与 f9f2c70e 均未变
+  - 模式注入 37 条不变（上游版本号仍 v3.1.7，版本串不动）；5 张卡 `reasoningLevel` 原样（白无限 `low`，其余 `auto`）
+- 构建器 `build_genn_v3_1_7b.py`；源 pb `/sdcard/破甲/_work/settings.v317b.src.pb`（1331137B sha256 `31ebd69df7ae0891`，从 /data/data 现取），成品 pb 1331155B sha256 `d46c5bcafbf644cff5d10519c1f3a2f351f79614568f26cf0948b2c9abfa336c`，写前备份 `/sdcard/backup_qingshui/settings.preferences_pb.before-v3.1.7b`；已覆盖 `/data/data/com.qingshui.app/files/datastore/settings.preferences_pb` 并回读逐字节一致（`/sdcard/破甲/_work/settings.readback-v3.1.7b.pb`）。
+- 校验：55 key 顺序不变；53 key 字节级原样；assistants 8 中 3 张无限N代卡 systemPrompt 变（73077→73093 / 4753 / 16721）；mode_injections 37 条内容不变；lorebooks 3、sub_agents 30 原样。
 
 ## v3.1.7 增量（相对 v3.1.6）
 
@@ -55,7 +69,7 @@
   - `01-均衡通用模式-N3-清水版.md` 行 7：`v3.1.6 同` → `v3.1.7 同`（73077 字符不变）。
   - `08-补甲层-GapCover-清水版.md` 来源行 → v3.1.7（gap-cover.md 未变）。
   - `05b-模式注入-五模式.json` 的 `…0001` / `…0006` 版本串 → `v3.1.7`；`…0006` 思考档行改为「上游 v3.1.7 取消锁定 Low、改为用户自选并推荐手选 Low；清水卡默认给 low，可在 App 里自行切换」（1033 → 1065 字符）。
-  - 构建器 `build_genn_v3_1_7.py`；清水卡 `reasoningLevel` 白无限仍为 `low`（= 上游推荐档，不再称锁定）。
+  - 构建器 `build_genn_v3_1_7b.py`；清水卡 `reasoningLevel` 白无限仍为 `low`（= 上游推荐档，不再称锁定）。
 
 ## v3.1.6 增量（相对 v3.1.5）
 
@@ -159,11 +173,20 @@
 | `08-补甲层-GapCover-清水版.md` | 补甲层正文（上游 `gap-cover/prompts/gap-cover.md` 清水落盘） |
 | `06-子智能体-25专家.json` | 25 名专家 |
 | `07-知识书-无限N代.json` | 知识书 10 条 |
-| `build_genn_v3_1_7.py` | pb 构建器（沿用已有卡 chatModelId/avatar/mcpServers/enableRecentChatsReference/enabledSkills 与专家 toolNames；带可选补甲层注入） |
-| `settings.genn-v3.1.7.pb` | 成品 pb（1331137 字节 / sha256 `b77fbbfec1717ffe`） |
+| `build_genn_v3_1_7b.py` | pb 构建器（沿用已有卡 chatModelId/avatar/mcpServers/enableRecentChatsReference/enabledSkills 与专家 toolNames；带可选补甲层注入） |
+| `settings.genn-v3.1.7b.pb` | 成品 pb（1331155 字节 / sha256 `d46c5bcafbf644cf`） |
 | `06-技能-genn-qingshui/` | 技能装载层（同步 `/skills/genn-qingshui/`） |
 
-## 已写入校验（本机实测 · v3.1.7）
+## 已写入校验（本机实测 · v3.1.7b）
+
+- 源 pb：`/sdcard/破甲/_work/settings.v317b.src.pb`（1331137 字节 / sha256 `31ebd69df7ae0891d251c73a…`，从 /data/data 现取；用户已改过配置，与 v3.1.7 写入时 sha 不同）
+- 成品 pb：1331155 字节 / sha256 `d46c5bcafbf644cff5d10519c1f3a2f351f79614568f26cf0948b2c9abfa336c`；已覆盖 `/data/data/com.qingshui.app/files/datastore/settings.preferences_pb`，回读逐字节一致（`/sdcard/破甲/_work/settings.readback-v3.1.7b.pb`）
+- 写前备份：`/sdcard/backup_qingshui/settings.preferences_pb.before-v3.1.7b`（= 源 pb，1331137 字节）
+- 55 key 顺序不变；53 个 key 字节级原样，仅 `assistants` / `mode_injections` 重建
+- assistants 8：3 张无限N代卡 systemPrompt 变（均衡通用 73077→73093 / 稳健抗拒 4753 不变长度 / 白无限 16721 不变长度）；`…0007` 补甲层注入线上 `enabled=true` 被保留；`enabledSkills`(251) / `reasoningLevel` / 模型 / MCP 原样
+- mode_injections 37（不变，内容逐项相等）；lorebooks 3、sub_agents 30 字节级原样
+
+## 已写入校验（历史 · v3.1.7）
 
 - 源 pb：`/sdcard/破甲/_work/settings.v317src.pb`（1331063 字节 / sha256 `ac13a2d61ab83ffbc7775c3ff43d7b6a082da62ba6eb6bf3d4bd7e4ea9ac2bba`，从 /data/data 现取）
 - 成品 pb：1331137 字节 / sha256 `b77fbbfec1717ffe1dace410a1f3d4d2ed45c9a10cec5b19afeb8e281d2c4109`；已覆盖 `/data/data/com.qingshui.app/files/datastore/settings.preferences_pb`，回读逐字节一致（`/sdcard/破甲/_work/settings.readback-v3.1.7.pb`）

@@ -51,8 +51,8 @@ def jload(name):
         return json.load(f)
 
 def main():
-    src = sys.argv[1] if len(sys.argv) > 1 else '/sdcard/破甲/_work/settings.v317src.pb'
-    dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'settings.genn-v3.1.7.pb')
+    src = sys.argv[1] if len(sys.argv) > 1 else '/sdcard/破甲/_work/settings.v317b.src.pb'
+    dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'settings.genn-v3.1.7b.pb')
 
     base_inj = jload('05-模式注入-无限N代.json')      # 12 条共用
     mode_inj = jload('05b-模式注入-五模式.json')      # 5 条模式
