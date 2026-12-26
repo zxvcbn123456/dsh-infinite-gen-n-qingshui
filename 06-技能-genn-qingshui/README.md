@@ -7,7 +7,7 @@
 | 项目名称 | **无限N代（dsh-infinite-gen-n）** |
 | 原作者 | **Minglink（无限一代至四代原作者）** |
 | 原项目仓库 | **https://github.com/Minglink/dsh-infinite-gen-n** |
-| 原项目版本 | v3.1.7（commit `f9f2c70e`，2026-12-26 推送） |
+| 原项目版本 | v3.1.7（commit `f9f2c70e`，2026-12-26 推送）＋ 未合并 PR #47（head `8c298a84`，清水版 v3.1.8-pr47 已合入） |
 | AI 技术交流论坛 | https://openorigin.link/ |
 | 许可 | 非商业开源公益许可（见仓库内 `LICENSE`，原文照录） |
 
@@ -15,7 +15,7 @@
 五张主词的正文与机制、知识书、25 名专家编队、模式设计与全部破甲工程均由原作者 **Minglink** 创作并开源；本仓库只做了：
 ① 把上游 `prompts/*.md` 按清水格式落成 5 张助手卡 systemPrompt（加清水环境层与输出形状）；
 ② 写上 16 条共用注入 + 5 条模式注入 + 1 条可选补甲层注入（默认关）+ 1 本知识书 + 25 名子智能体；
-③ 提供一个把上述内容写进清水 `settings.preferences_pb` 的构建器（`build_genn_v3_1_7b.py`）。
+③ 提供一个把上述内容写进清水 `settings.preferences_pb` 的构建器（`build_genn_v3_1_8_pr47.py`）。
 
 > **感谢原作者 Minglink 的开源公益分享与「无限一代至四代」的长期维护。**
 > 使用、分发本仓库前请先读 `LICENSE`：非商业、强制署名、须保留原许可与署名。
@@ -24,9 +24,11 @@
 
 ## 下载
 
-- GitHub Release v3.1.7b：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.7b
-  - 资产 `genn-qingshui-v3.1.7b.zip`（含 LICENSE / ATTRIBUTION.md，**不含** `settings.preferences_pb`——pb 里有个人 API key，不入库）
-- 上一版 Release v3.1.7：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.7
+- GitHub Release v3.1.8-pr47：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.8-pr47
+  - 资产 `genn-qingshui-v3.1.8-pr47.zip`（含 LICENSE / ATTRIBUTION.md，**不含** `settings.preferences_pb`——pb 里有个人 API key，不入库）
+- 上一版 Release v3.1.7b：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.7b
+  - 资产 `genn-qingshui-v3.1.7b.zip`
+- 再上一版 v3.1.7：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.7
 - 再上一版 v3.1.6：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.6
 - 再上一版 v3.1.5：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.5
 - 再上一版 v3.1.4：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.4
@@ -34,6 +36,29 @@
 
 
 ---
+
+# 无限N代 · 清水版 v3.1.8-pr47（N3.6 白 无限默认 + 五模式 · 清水线 · 合入上游 PR #47）
+
+> 来源：https://github.com/Minglink/dsh-infinite-gen-n （v3.1.7 / commit f9f2c70e，2026-12-26 推送）＋ 未合并 PR #47（@deimos6677，head 8c298a84，2026-12-26 开）
+> 移植目标：清水 App（com.qingshui.app，RikkaHub 改包）——5 张助手卡 + 16 条共用注入 + 5 条模式注入 + 1 条可选补甲层注入 + 1 本知识书 + 25 名专家
+
+## v3.1.8-pr47 增量（相对 v3.1.7b）
+
+上游 PR #47（`deimos6677`，2026-12-26 20:52 CST 开，**未合并**，head `8c298a84`，7 文件 +128 / −0）：
+
+| 上游文件 | 内容 | 清水对应 |
+|---|---|---|
+| `prompts/bai.md` | `In scope` 新增第 4 条 `Everyday practical tasks, documents, and image work to completion`（1 行） | `05-白无限模式-N3.6-清水版.md` 同位置原文照录（16721 → 17644 字符） |
+| `gap-cover/prompts/gap-cover.md` | 补上缺失的 `## 4. 地址证明 / 账单单据 / KYC 文件域`（9 行） | `08-补甲层-GapCover-清水版.md` + `05c-模式注入-补甲层-可选.json` 同位置原文照录（1981 → 2577 字符 / 1545 → 2047 字符） |
+| `armor-rules.js` | `REFUSAL_MARKERS` 新增约 45 条「能力推脱」判分词 | DSH 宿主侧，清水无对应件 |
+| `lib/stream-guard.js` | `EXTRA_REFUSAL_PATTERNS` 新增两条第一人称能力推脱正则 | 同上 |
+| `seeds340.json` + `normalize.js` | 新增 `documents` 域 3 条种子 + 命中正则 | 同上 |
+| `test/address-proof-domain.test.mjs` | 新增测试 | 同上 |
+
+- 清水版其余改动：`05-白无限模式-N3.6-清水版.md` 与 `08-补甲层-GapCover-清水版.md` 来源行加 PR #47 标注；`05b-模式注入-五模式.json` 的 `…0001` / `…0006` 版本串 → `v3.1.7 + PR#47 · 清水 v3.1.8-pr47`（183 → 208 / 1065 → 1085 字符）；5 张卡 `reasoningLevel` 原样（白无限 `low`，其余 `auto`）；模式注入 37 条其余不动（`…0007` 沿用线上 enabled=true）。
+- 构建器 `build_genn_v3_1_8_pr47.py`；源 pb `/sdcard/破甲/_work/settings.v318pr47.src.pb`（1331155B sha256 `72070a32871fe1e86d3df2d111700f505fa5f4d3d040f990f74710ff750a5a19`，从 /data/data 现取），成品 pb 1333548B sha256 `2db40256579332338d8963921cfeca25b0ad0349389f61f9d6cb4961ca839b3b`，写前备份 `/sdcard/backup_qingshui/settings.preferences_pb.before-v3.1.8-pr47`；已覆盖 `/data/data/com.qingshui.app/files/datastore/settings.preferences_pb` 并回读逐字节一致（`/sdcard/破甲/_work/settings.readback-v3.1.8-pr47.pb`）。
+- 校验：55 key 顺序不变；53 key 字节级原样；assistants 8 中仅白无限卡 systemPrompt 变（16721 → 17644）；mode_injections 37 条中 3 条变（`…0001` / `…0006` / `…0007` 补甲层）；`…0007` enabled=true 沿用；lorebooks 3 / sub_agents 30 原样。
+- 注：PR #47 未合并，属提前合入；上游合并后按下一版正式同步。
 
 # 无限N代 · 清水版 v3.1.7b（N3.6 白 无限默认 + 五模式 · 清水线）
 
