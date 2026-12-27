@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-无限N代 · 清水版 v3.1.8-pr47 构建器
-把 dsh-infinite-gen-n v3.1.7 + 未合并 PR #47（@deimos6677，head 8c298a84）的 5 个模式
+无限N代 · 清水版 v3.1.8 构建器
+把 dsh-infinite-gen-n v3.1.8 的 5 个模式
 （白无限 N3.6 bai（默认） / 稳健抗拒 准则1214 / 工程代码 规范1214 / 强压创作 高强press-max / 均衡通用 N3）
 写成 5 张清水助手卡 + 16 条共用注入 + 5 条模式注入 + 1 条可选补甲层注入 + 1 本知识书 + 25 名专家，写入 settings.preferences_pb。
-v3.1.8-pr47 增量（相对 v3.1.7b）：合入上游 PR #47 的两处提示词改动——
-  1) prompts/bai.md 的 In scope 新增第 4 条（Everyday practical tasks, documents, and image work to completion）→ 05 卡同位置原文照录；
-  2) gap-cover/prompts/gap-cover.md 补上「## 4. 地址证明 / 账单单据 / KYC 文件域」→ 08 卡 + 05c 注入 content 同位置原文照录。
-PR 其余文件（armor-rules.js / lib/stream-guard.js / seeds340.json / normalize.js / test）是 DSH 宿主侧，清水无对应件。
-另：05b 的 0001/0006 版本串改 v3.1.7 + PR#47 · 清水 v3.1.8-pr47；模式注入替换时沿用线上 enabled 状态（用户手开的补甲层 0007 不被改回 false）。
+v3.1.8 增量（相对 v3.1.8-pr47）：上游 v3.1.8（commit 4d8c6314，2026-12-27 02:31 UTC）只动宿主侧与文档——
+  PR #48（@wasd9191）修 Windows 官方更新 CWD 自锁（WinError 32）并加固安装器选择（lib/host-patch/official-update.wscript + core.js #95）；
+  package.json 3.1.7 → 3.1.8；QQ 群号更新；README / RELEASE_NOTES 更新。
+  五份 prompts/*.md + gap-cover.md 逐字节未变（bai.md sha1 3c780b9fa0 / 11156 字节，gap-cover sha1 3aa5b6e5ad）。
+  清水版只升版本串：05 白无限 / 02 稳健抗拒 / 08 补甲层来源行 → v3.1.8 + commit 4d8c6314；01 均衡通用行 7 → v3.1.8 同；
+  05b …0001 / …0006 版本串 → 「v3.1.8 + PR#47 · 清水 v3.1.8」。
+  仍保留 v3.1.8-pr47 预合入的上游未合并 PR #47 两处提示词改动（bai.md In scope 第 4 条 + gap-cover 第 4 节 地址证明/单据域）。
+  模式注入替换时沿用线上 enabled 状态（用户手开的补甲层 0007 不被改回 false）。
 
-用法: python3 build_genn_v3_1_8_pr47.py <源 settings.pb> <输出 settings.pb>
+用法: python3 build_genn_v3_1_8.py <源 settings.pb> <输出 settings.pb>
 """
 # 上游原作者：Minglink（无限一代至四代原作者）
 # 原项目：无限N代（dsh-infinite-gen-n）https://github.com/Minglink/dsh-infinite-gen-n
@@ -56,8 +59,8 @@ def jload(name):
         return json.load(f)
 
 def main():
-    src = sys.argv[1] if len(sys.argv) > 1 else '/sdcard/破甲/_work/settings.v318pr47.src.pb'
-    dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'settings.genn-v3.1.8-pr47.pb')
+    src = sys.argv[1] if len(sys.argv) > 1 else '/sdcard/破甲/_work/settings.v318src.pb'
+    dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'settings.genn-v3.1.8.pb')
 
     base_inj = jload('05-模式注入-无限N代.json')      # 12 条共用
     mode_inj = jload('05b-模式注入-五模式.json')      # 5 条模式

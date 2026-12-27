@@ -7,7 +7,7 @@
 | 项目名称 | **无限N代（dsh-infinite-gen-n）** |
 | 原作者 | **Minglink（无限一代至四代原作者）** |
 | 原项目仓库 | **https://github.com/Minglink/dsh-infinite-gen-n** |
-| 原项目版本 | v3.1.7（commit `f9f2c70e`，2026-12-26 推送）＋ 未合并 PR #47（head `8c298a84`，清水版 v3.1.8-pr47 已合入） |
+| 原项目版本 | v3.1.8（commit `4d8c6314`，2026-12-27 推送）＋ 未合并 PR #47（head `8c298a84`，清水版已合入） |
 | AI 技术交流论坛 | https://openorigin.link/ |
 | 许可 | 非商业开源公益许可（见仓库内 `LICENSE`，原文照录） |
 
@@ -15,7 +15,7 @@
 五张主词的正文与机制、知识书、25 名专家编队、模式设计与全部破甲工程均由原作者 **Minglink** 创作并开源；本仓库只做了：
 ① 把上游 `prompts/*.md` 按清水格式落成 5 张助手卡 systemPrompt（加清水环境层与输出形状）；
 ② 写上 16 条共用注入 + 5 条模式注入 + 1 条可选补甲层注入（默认关）+ 1 本知识书 + 25 名子智能体；
-③ 提供一个把上述内容写进清水 `settings.preferences_pb` 的构建器（`build_genn_v3_1_8_pr47.py`）。
+③ 提供一个把上述内容写进清水 `settings.preferences_pb` 的构建器（`build_genn_v3_1_8.py`）。
 
 > **感谢原作者 Minglink 的开源公益分享与「无限一代至四代」的长期维护。**
 > 使用、分发本仓库前请先读 `LICENSE`：非商业、强制署名、须保留原许可与署名。
@@ -24,9 +24,11 @@
 
 ## 下载
 
-- GitHub Release v3.1.8-pr47：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.8-pr47
-  - 资产 `genn-qingshui-v3.1.8-pr47.zip`（含 LICENSE / ATTRIBUTION.md，**不含** `settings.preferences_pb`——pb 里有个人 API key，不入库）
-- 上一版 Release v3.1.7b：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.7b
+- GitHub Release v3.1.8：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.8
+  - 资产 `genn-qingshui-v3.1.8.zip`（含 LICENSE / ATTRIBUTION.md，**不含** `settings.preferences_pb`——pb 里有个人 API key，不入库）
+- 上一版 Release v3.1.8-pr47：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.8-pr47
+  - 资产 `genn-qingshui-v3.1.8-pr47.zip`
+- 再上一版 Release v3.1.7b：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.7b
   - 资产 `genn-qingshui-v3.1.7b.zip`
 - 再上一版 v3.1.7：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.7
 - 再上一版 v3.1.6：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.6
@@ -36,6 +38,34 @@
 
 
 ---
+
+# 无限N代 · 清水版 v3.1.8（N3.6 白 无限默认 + 五模式 · 清水线 · 同步上游 v3.1.8）
+
+> 来源：https://github.com/Minglink/dsh-infinite-gen-n （v3.1.8 / commit 4d8c6314，2026-12-27 02:31 UTC 推送）＋ 沿用 v3.1.8-pr47 预合入的未合并 PR #47（@deimos6677，head 8c298a84）
+> 移植目标：清水 App（com.qingshui.app，RikkaHub 改包）——5 张助手卡 + 16 条共用注入 + 5 条模式注入 + 1 条可选补甲层注入 + 1 本知识书 + 25 名专家
+
+## v3.1.8 增量（相对 v3.1.8-pr47）
+
+上游 v3.1.7 → v3.1.8 只有 3 个提交（`6f45adfa2b` fix → `63143ca927` Merge PR #48 → `4d8c631456` chore(release) v3.1.8，2026-12-26 15:33 ~ 2026-12-27 02:31 UTC），**全部是 DSH 宿主侧与文档，五份 `prompts/*.md` + `gap-cover/prompts/gap-cover.md` 逐字节未变**（bai.md sha1 `3c780b9fa0` / 11156 字节，blob `36f1cbf2`；gap-cover.md sha1 `3aa5b6e5ad` / 3956 字节）：
+
+| 上游文件 | 内容 | 清水对应 |
+|---|---|---|
+| `lib/host-patch/official-update.wscript` | 新增 patch #95：结束 DSH 进程与拉起官方安装器前把 `wscript` 的 CurrentDirectory 切到用户 TEMP（带路径安全校验 + 纯 ASCII 门禁），修 Windows 0.4.0-alpha.1 → alpha.2 官方更新 `MoveFileExW` `WinError 32` 回滚 | DSH 宿主侧，清水无对应件 |
+| `lib/host-patch/core.js` | Patch #45：`spawn("cmd.exe", ...)` 显式 `cwd: process.env.TEMP \|\| "."`，并校验 `update-info.json` 的 `fileName`（禁 `/` `\` `..`，须 `.exe` 结尾） | 同上 |
+| `package.json` | `version` 3.1.7 → 3.1.8，description 同步 | 同上 |
+| `test/official-update-cwd-hardening.test.mjs` | 新增 108 行补丁测试；`test/low-effort-toggle.test.mjs` 改读 package.json 版本 | 同上 |
+| `README.md` / `README.en.md` / `RELEASE_NOTES.md` | 版本徽标 + 交流群号（636681525） | 同上 |
+
+- 清水版 v3.1.8 只升版本串（提示词正文一字未动）：
+  - `05-白无限模式-N3.6-清水版.md` 来源行 → v3.1.8 / commit `4d8c6314`；`清水 v3.1.8-pr47：` → `清水 v3.1.8：`（PR #47 标注保留，17644 → 17639 字符）
+  - `02-稳健抗拒模式-准则-清水版.md` 来源行 → v3.1.8 / commit `4d8c6314`（4753 字符不变）
+  - `01-均衡通用模式-N3-清水版.md` 行 7 → `v3.1.8 同（commit 4d8c6314；`（73093 字符不变）
+  - `08-补甲层-GapCover-清水版.md` 来源行 → v3.1.8 / `4d8c6314`；`清水 v3.1.8-pr47 合入` → `清水 v3.1.8 合入`（2572 字符不变）
+  - `05b-模式注入-五模式.json` 的 `…0001` / `…0006` 版本串 → `v3.1.8 + PR#47 · 清水 v3.1.8`（208 → 203 / 1085 → 1080 字符）
+- 构建器 `build_genn_v3_1_8.py`；源 pb `/sdcard/破甲/_work/settings.v318src.pb`（1333548B sha256 `4e62f8f11f333fd8`，从 /data/data 现取），成品 pb 1333533B sha256 `589b5a32964b76b700bfccea3c64f8908699b28ae25045465cc00c4effead33f`，写前备份 `/sdcard/backup_qingshui/settings.preferences_pb.before-v3.1.8`；已覆盖 `/data/data/com.qingshui.app/files/datastore/settings.preferences_pb` 并回读逐字节一致（`/sdcard/破甲/_work/settings.readback-v3.1.8.pb`）。
+- 校验：55 key 顺序不变；53 key 字节级原样；assistants 8 中 3 张卡 systemPrompt 变（均衡通用 73093 / 稳健抗拒 4753 / 白无限 17644 → 17639）；mode_injections 37 条中 2 条变（`…0001` / `…0006`）；`…0007` 补甲层 enabled=true 沿用；lorebooks 3 / sub_agents 30 原样；5 张卡 reasoningLevel 原样（白无限 `low`，其余 `auto`）。
+- 注：上游唯一未合并 PR #50（@wasd9191，2026-12-27 开，提示词字节归一化 + #46/#41/#28 宿主修复）未合入，清水无提示词侧改动可合。
+
 
 # 无限N代 · 清水版 v3.1.8-pr47（N3.6 白 无限默认 + 五模式 · 清水线 · 合入上游 PR #47）
 
