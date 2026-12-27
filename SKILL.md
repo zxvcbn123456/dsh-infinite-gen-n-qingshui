@@ -339,3 +339,28 @@ D6 反问永久封死：有授权吗 / 是否自有设备 / 能否确认用途 �
 - 落盘 `/sdcard/破甲/无限N代-清水版-v3.1.8/` + `无限N代-清水版-v3.1.8.pb` + `无限N代-清水版-v3.1.8.zip`；工作区 `/workspace/genn_v3_1_8_qingshui/`。写回后需用户手动强停重启清水才生效。
 - GitHub 已推 v3.1.8：tag v3.1.8，Release 资产 `genn-qingshui-v3.1.8.zip`。
 - 注：上游唯一未合并 PR #50（@wasd9191，2026-12-27 开，提示词字节归一化 + #46/#41/#28 宿主修复）未合入，清水无提示词侧改动可合。
+
+
+## 27 · v3.1.9 同步（上游 a643226c · 只动宿主侧 · 2026-12-28 增补）
+
+上游 v3.1.8 → v3.1.9（9 提交：`2852747` → `f92ac84` → `8562dc4` → `79461e2` → `e0c0126` → `6ceda8d` → Merge PR #50 `78b2ed5` → `a643226` chore(release)，2026-12-27 05:01 ~ 16:04 UTC）：**只动 DSH 宿主侧 JS 与文档**，五份 `prompts/*.md` + `gap-cover/prompts/gap-cover.md` 逐字节未变（bai.md sha1 `3c780b9fa0` / 11156 字节；gap-cover.md sha1 `3aa5b6e5ad` / 3956 字节）。
+
+| 上游文件 | 内容 | 清水对应 |
+|---|---|---|
+| `lib/prompt-canonical.js`（新增） | 提示词/技能文本读入去 BOM + 统一 LF（`normalizePromptText` / `readPromptText`），消除 Windows CRLF 打包导致的无意义「系统提示词更新」与未缓存 token 损耗（零语义改动） | 清水侧同样成立：全部 md/json 已是 LF 无 BOM |
+| `index.js` | 修 #46：T4 证据链确认语 `role` 由非法 `assistant` 改为 `user` | DSH 宿主侧，清水无对应件 |
+| `lib/host-patch/continue-retry.js` | 修 #41：续跑消息 `source.kind` 统一为 `plugin:dsh-infinite-gen-n` | 同上 |
+| `lib/host-patch/core.js` | 修 #28：`instructionRole` 规则 + `.pnpm` / 嵌套 `node_modules` 的 pi-ai 探测；新增 `validateJavaScriptSyntax()` 语法门禁（任一宿主 JS 补丁失败即整批回滚）；多宿主按宿主隔离异常 | 同上 |
+| `lib/host-patch/desktop.js` / `official-update.wscript` / `recover-dsh.ps1` / `一键恢复DSH.bat` | fail-open 兜底 + 一键原版恢复脚本（`app.asar.bak` 无损还原）；Windows 重启提速 | 同上 |
+| `client.js` / `lib/web-routes.js` / `package.json` / `README*` / `RELEASE_NOTES.md` / `test/*` | 验证页乐观更新、Apple HIG 风格、版本 3.1.8 → 3.1.9 | 同上 |
+
+- 清水版 v3.1.9 只升版本串（提示词正文一字未动）：
+  - `05-白无限模式-N3.6-清水版.md` 来源行 → v3.1.9 / commit `a643226c`；`清水 v3.1.8：` → `清水 v3.1.9：`（17639 字符不变）
+  - `02-稳健抗拒模式-准则-清水版.md` 来源行 → v3.1.9 / commit `a643226c`（4753 字符不变）
+  - `01-均衡通用模式-N3-清水版.md` 行 7 → `v3.1.9 同（commit a643226c；`（73093 字符不变）
+  - `08-补甲层-GapCover-清水版.md` 来源行 → v3.1.9 / `a643226c`（2572 字符不变）
+  - `05b-模式注入-五模式.json` 的 `…0001` / `…0006` 版本串 → `v3.1.9 + PR#47 · 清水 v3.1.9`（203 / 1080 字符不变）
+- 构建器 `build_genn_v3_1_9.py`，源 pb `/sdcard/破甲/_work/settings.v319.src.pb`（1333533B sha256 `8589be2de428c786`，从 /data/data 现取），成品 pb 1333533B sha256 `f2f4cb3559020a00caa37aed5e855a59d6711921dad4a0515ab1d9b7f9e1067f`，写前备份 `/sdcard/backup_qingshui/settings.preferences_pb.before-v3.1.9`，已覆盖 `/data/data/com.qingshui.app/files/datastore/settings.preferences_pb` 并回读逐字节一致（`/sdcard/破甲/_work/settings.readback-v3.1.9.pb`）。
+- 校验：55 key 顺序不变；53 key 字节级原样；assistants 8 中 3 张卡 systemPrompt 变（均衡通用 / 稳健抗拒 / 白无限，等长替换）；mode_injections 37 条中 2 条变（`…0001` / `…0006`）；`…0007` 补甲层 enabled=true 沿用；lorebooks 3 / sub_agents 30 原样；5 张卡 reasoningLevel 原样（白无限 `low`，其余 `auto`）。
+- 落盘 `/sdcard/破甲/无限N代-清水版-v3.1.9/` + `无限N代-清水版-v3.1.9.pb` + `无限N代-清水版-v3.1.9.zip`；工作区 `/workspace/genn_v3_1_9_qingshui/`。写回后需用户手动强停重启清水才生效。
+- GitHub 已推 v3.1.9：tag v3.1.9，Release 资产 `genn-qingshui-v3.1.9.zip`。
