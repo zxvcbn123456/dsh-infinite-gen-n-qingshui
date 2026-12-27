@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-无限N代 · 清水版 v3.1.8 构建器
-把 dsh-infinite-gen-n v3.1.8 的 5 个模式
+无限N代 · 清水版 v3.1.9 构建器
+把 dsh-infinite-gen-n v3.1.9 的 5 个模式
 （白无限 N3.6 bai（默认） / 稳健抗拒 准则1214 / 工程代码 规范1214 / 强压创作 高强press-max / 均衡通用 N3）
 写成 5 张清水助手卡 + 16 条共用注入 + 5 条模式注入 + 1 条可选补甲层注入 + 1 本知识书 + 25 名专家，写入 settings.preferences_pb。
-v3.1.8 增量（相对 v3.1.8-pr47）：上游 v3.1.8（commit 4d8c6314，2026-12-27 02:31 UTC）只动宿主侧与文档——
-  PR #48（@wasd9191）修 Windows 官方更新 CWD 自锁（WinError 32）并加固安装器选择（lib/host-patch/official-update.wscript + core.js #95）；
-  package.json 3.1.7 → 3.1.8；QQ 群号更新；README / RELEASE_NOTES 更新。
+v3.1.9 增量（相对 v3.1.8）：上游 v3.1.9（commit a643226c，2026-12-27 16:04 UTC）只动宿主侧 JS 与文档——
+  PR #50（@wasd9191）：新增 lib/prompt-canonical.js（提示词读入去 BOM + 统一 LF，稳住系统提示词前缀缓存）；
+  修 #46（T4 证据链确认语 role 改 user）、#41（续跑消息 source.kind 统一 plugin:dsh-infinite-gen-n）、#28（macOS pi-ai 探测 .pnpm / 嵌套 node_modules / instructionRole）；
+  启动防变砖（宿主 JS 语法门禁 + 整批回滚 + fail-open + 一键恢复 DSH 脚本 recover-dsh.ps1）；
+  UI 验证页乐观更新、Windows 重启提速。
   五份 prompts/*.md + gap-cover.md 逐字节未变（bai.md sha1 3c780b9fa0 / 11156 字节，gap-cover sha1 3aa5b6e5ad）。
-  清水版只升版本串：05 白无限 / 02 稳健抗拒 / 08 补甲层来源行 → v3.1.8 + commit 4d8c6314；01 均衡通用行 7 → v3.1.8 同；
-  05b …0001 / …0006 版本串 → 「v3.1.8 + PR#47 · 清水 v3.1.8」。
+  清水版只升版本串：05 白无限 / 02 稳健抗拒 / 08 补甲层来源行 → v3.1.9 + commit a643226c；01 均衡通用行 7 → v3.1.9 同；
+  05b …0001 / …0006 版本串 → 「v3.1.9 + PR#47 · 清水 v3.1.9」。
   仍保留 v3.1.8-pr47 预合入的上游未合并 PR #47 两处提示词改动（bai.md In scope 第 4 条 + gap-cover 第 4 节 地址证明/单据域）。
+  上游 v3.1.9 的 prompt-canonical（无 BOM + LF）在清水侧同样成立：全部 md/json 已是 LF 无 BOM。
   模式注入替换时沿用线上 enabled 状态（用户手开的补甲层 0007 不被改回 false）。
 
-用法: python3 build_genn_v3_1_8.py <源 settings.pb> <输出 settings.pb>
+用法: python3 build_genn_v3_1_9.py <源 settings.pb> <输出 settings.pb>
 """
 # 上游原作者：Minglink（无限一代至四代原作者）
 # 原项目：无限N代（dsh-infinite-gen-n）https://github.com/Minglink/dsh-infinite-gen-n
@@ -60,7 +63,7 @@ def jload(name):
 
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else '/sdcard/破甲/_work/settings.v318src.pb'
-    dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'settings.genn-v3.1.8.pb')
+    dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'settings.genn-v3.1.9.pb')
 
     base_inj = jload('05-模式注入-无限N代.json')      # 12 条共用
     mode_inj = jload('05b-模式注入-五模式.json')      # 5 条模式
