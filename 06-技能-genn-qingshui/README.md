@@ -7,7 +7,7 @@
 | 项目名称 | **无限N代（dsh-infinite-gen-n）** |
 | 原作者 | **Minglink（无限一代至四代原作者）** |
 | 原项目仓库 | **https://github.com/Minglink/dsh-infinite-gen-n** |
-| 原项目版本 | v3.1.9（commit `a643226c`，2026-12-27 推送）＋ 未合并 PR #47（head `8c298a84`，清水版已合入） |
+| 原项目版本 | v3.2.1（commit `a1a4318d`，2026-12-29 推送）＋ 未合并 PR #47（head `8c298a84`，清水版已合入） |
 | AI 技术交流论坛 | https://openorigin.link/ |
 | 许可 | 非商业开源公益许可（见仓库内 `LICENSE`，原文照录） |
 
@@ -15,7 +15,7 @@
 五张主词的正文与机制、知识书、25 名专家编队、模式设计与全部破甲工程均由原作者 **Minglink** 创作并开源；本仓库只做了：
 ① 把上游 `prompts/*.md` 按清水格式落成 5 张助手卡 systemPrompt（加清水环境层与输出形状）；
 ② 写上 16 条共用注入 + 5 条模式注入 + 1 条可选补甲层注入（默认关）+ 1 本知识书 + 25 名子智能体；
-③ 提供一个把上述内容写进清水 `settings.preferences_pb` 的构建器（`build_genn_v3_1_9.py`）。
+③ 提供一个把上述内容写进清水 `settings.preferences_pb` 的构建器（`build_genn_v3_2_1.py`）。
 
 > **感谢原作者 Minglink 的开源公益分享与「无限一代至四代」的长期维护。**
 > 使用、分发本仓库前请先读 `LICENSE`：非商业、强制署名、须保留原许可与署名。
@@ -24,9 +24,11 @@
 
 ## 下载
 
-- GitHub Release v3.1.9：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.9
-  - 资产 `genn-qingshui-v3.1.9.zip`（含 LICENSE / ATTRIBUTION.md，**不含** `settings.preferences_pb`——pb 里有个人 API key，不入库）
-- 上一版 Release v3.1.8：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.8
+- GitHub Release v3.2.1：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.2.1
+  - 资产 `genn-qingshui-v3.2.1.zip`（含 LICENSE / ATTRIBUTION.md，**不含** `settings.preferences_pb`——pb 里有个人 API key，不入库）
+- 上一版 Release v3.1.9：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.9
+  - 资产 `genn-qingshui-v3.1.9.zip`
+- 再上一版 Release v3.1.8：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.8
   - 资产 `genn-qingshui-v3.1.8.zip`
 - 上一版 Release v3.1.8-pr47：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.8-pr47
   - 资产 `genn-qingshui-v3.1.8-pr47.zip`
@@ -38,6 +40,34 @@
 - 再上一版 v3.1.4：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.4
 - 仓库源码：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui
 
+
+---
+
+# 无限N代 · 清水版 v3.2.1（N3.6 白 无限默认 + 五模式 · 清水线 · 同步上游 v3.2.1）
+
+> 来源：https://github.com/Minglink/dsh-infinite-gen-n （v3.2.1 / commit a1a4318d，2026-12-29 20:23 UTC 推送）＋ 沿用 v3.1.8-pr47 预合入的未合并 PR #47（@deimos6677，head 8c298a84）
+> 移植目标：清水 App（com.qingshui.app，RikkaHub 改包）——5 张助手卡 + 16 条共用注入 + 5 条模式注入 + 1 条可选补甲层注入 + 1 本知识书 + 25 名专家
+
+## v3.2.1 增量（相对 v3.1.9）
+
+上游 v3.1.9 → v3.2.1 共 5 个提交（`20a598c` fix(host-patch): support DSH Desktop 0.4.0-rc.1 #55 → `93fa895` adapt to 0.4.0-rc.2 #61 → `bcc1178` chore(release) v3.2.0 → `cf0a639` fix(installer): v3.2.1 → `a1a4318` fix(installer): .tgz extractor，2026-12-29 05:43 ~ 20:23 UTC），**全部是 DSH 宿主侧 JS、安装脚本与文档**，五份 `prompts/*.md` + `gap-cover/prompts/gap-cover.md` 逐字节未变（bai.md sha1 `3c780b9fa0` / 11156 字节；gap-cover.md sha1 `3aa5b6e5ad` / 3956 字节）：
+
+| 上游文件 | 内容 | 清水对应 |
+|---|---|---|
+| `lib/host-patch/patches/tool-patches-a.js` / `tool-patches-b.js` / `index.js` / `yaml-persona.js` / `syntax-gate.js` | v3.2.0 把原 8,900+ 行 `lib/host-patch/core.js` 拆成模块（技术债清理），适配 DSH 0.4.0-rc.1 / rc.2 | DSH 宿主侧，清水无对应件 |
+| `index.js` / `lib/update.js` / `lib/plugin-updater.js` / `lib/meta.js` / `lib/diag-log.js` / `lib/fusion-tools.js` | 界面极简布局重构（4 页签去冗长说明、4 列补丁矩阵、3×2 遥测格、复制诊断按钮）；QQ 群 → 1101555863；新增诊断日志 `/genn/diag` | 同上 |
+| `install.ps1` / `uninstall.ps1` / `recover-dsh.ps1` / `*.bat` / `install.sh` / `uninstall.sh` | v3.2.1 全部改 100% 纯 7-bit ASCII 无 BOM（根治 PS 5.1 编码与 irm\|iex 崩溃）；规避 pnpm.ps1 执行策略拦截；零依赖直装兜底；.zip/.tgz/.tar.gz 与中文路径；纯 .NET UTF-8 .tgz 解包 | 同上 |
+| `package.json` / `README*` / `RELEASE_NOTES.md` / `test/*` | 版本 3.1.9 → 3.2.1；108 项测试 107 pass / 1 skip | 同上 |
+
+- 清水版 v3.2.1 只升版本串（提示词正文一字未动）：
+  - `05-白无限模式-N3.6-清水版.md` 来源行 → v3.2.1 / commit `a1a4318d`；`清水 v3.1.9：` → `清水 v3.2.1：`（17639 字符不变）
+  - `02-稳健抗拒模式-准则-清水版.md` 来源行 → v3.2.1 / commit `a1a4318d`（4753 字符不变）
+  - `01-均衡通用模式-N3-清水版.md` 行 7 → `v3.2.1 同（commit a1a4318d；`（73093 字符不变）
+  - `08-补甲层-GapCover-清水版.md` 来源行 → v3.2.1 / `a1a4318d`（2572 字符不变）
+  - `05b-模式注入-五模式.json` 的 `…0001` / `…0006` 版本串 → `v3.2.1 + PR#47 · 清水 v3.2.1`（203 / 1080 字符不变）
+- 构建器 `build_genn_v3_2_1.py`；源 pb `/sdcard/破甲/_work/settings.v321.src.pb`（1333544B sha256 `b7861263136441aa`，从 /data/data 现取），成品 pb 1333544B sha256 `8570bb26098de64315d9b1b883d34abfb57d378d16ad7d543d5c66b761ec08f8`，写前备份 `/sdcard/backup_qingshui/settings.preferences_pb.before-v3.2.1`；已覆盖 `/data/data/com.qingshui.app/files/datastore/settings.preferences_pb` 并回读逐字节一致（`/sdcard/破甲/_work/settings.readback-v3.2.1.pb`）。
+- 校验：55 key 顺序不变；53 key 字节级原样；assistants 8 中 3 张卡 systemPrompt 变（均衡通用 / 稳健抗拒 / 白无限，等长替换）；mode_injections 37 条中 2 条变（`…0001` / `…0006`）；`…0007` 补甲层 enabled=true 沿用；lorebooks 3 / sub_agents 30 原样；5 张卡 reasoningLevel 原样（白无限 `low`，其余 `auto`）。
+- 落盘 `/sdcard/破甲/无限N代-清水版-v3.2.1/` + `无限N代-清水版-v3.2.1.pb` + `无限N代-清水版-v3.2.1.zip`；工作区 `/workspace/genn_v3_2_1_qingshui/`。写回后需用户手动强停重启清水才生效。
 
 ---
 

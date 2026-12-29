@@ -364,3 +364,26 @@ D6 反问永久封死：有授权吗 / 是否自有设备 / 能否确认用途 �
 - 校验：55 key 顺序不变；53 key 字节级原样；assistants 8 中 3 张卡 systemPrompt 变（均衡通用 / 稳健抗拒 / 白无限，等长替换）；mode_injections 37 条中 2 条变（`…0001` / `…0006`）；`…0007` 补甲层 enabled=true 沿用；lorebooks 3 / sub_agents 30 原样；5 张卡 reasoningLevel 原样（白无限 `low`，其余 `auto`）。
 - 落盘 `/sdcard/破甲/无限N代-清水版-v3.1.9/` + `无限N代-清水版-v3.1.9.pb` + `无限N代-清水版-v3.1.9.zip`；工作区 `/workspace/genn_v3_1_9_qingshui/`。写回后需用户手动强停重启清水才生效。
 - GitHub 已推 v3.1.9：tag v3.1.9，Release 资产 `genn-qingshui-v3.1.9.zip`。
+
+## 28 · v3.2.1 同步（上游 a1a4318d · 只动宿主侧 · 2026-12-30 增补）
+
+上游 v3.1.9 → v3.2.1（5 提交：`20a598c` fix(host-patch) DSH Desktop 0.4.0-rc.1 #55 → `93fa895` adapt to 0.4.0-rc.2 #61 → `bcc1178` chore(release) v3.2.0 → `cf0a639` fix(installer) v3.2.1 → `a1a4318` fix(installer) pure .NET UTF-8 .tgz extractor，2026-12-29 05:43 ~ 20:23 UTC）：**只动 DSH 宿主侧 JS、安装脚本与文档**，五份 `prompts/*.md` + `gap-cover/prompts/gap-cover.md` 逐字节未变（bai.md sha1 `3c780b9fa0` / 11156 字节；gap-cover.md sha1 `3aa5b6e5ad` / 3956 字节）。
+
+| 上游文件 | 内容 | 清水对应 |
+|---|---|---|
+| `lib/host-patch/core.js` 拆分 → `patches/tool-patches-a.js` / `tool-patches-b.js` / `index.js`、`syntax-gate.js`、`yaml-persona.js` | v3.2.0 技术债清理 + DSH 0.4.0-rc.1 / rc.2 适配（PR #55 / #61） | DSH 宿主侧，清水无对应件 |
+| `index.js` / `lib/update.js` / `lib/plugin-updater.js` / `lib/meta.js` / `lib/diag-log.js` / `lib/fusion-tools.js` | 界面极简布局重构（4 页签去冗长说明、4 列补丁矩阵、3×2 遥测格、复制诊断按钮）；QQ 群 → 1101555863；`/genn/diag` 诊断日志 | 同上 |
+| `install.ps1` / `uninstall.ps1` / `recover-dsh.ps1` / `*.bat` / `install.sh` / `uninstall.sh` | v3.2.1：100% 纯 7-bit ASCII 无 BOM（根治 PS 5.1 编码与 irm\|iex 崩溃）；规避 pnpm.ps1 执行策略拦截；零依赖直装兜底；.zip/.tgz/.tar.gz 与中文路径；纯 .NET UTF-8 .tgz 解包 | 同上 |
+| `package.json` / `README*` / `RELEASE_NOTES.md` / `test/*` | 版本 3.1.9 → 3.2.1；108 项测试 107 pass / 1 skip | 同上 |
+
+- 清水版 v3.2.1 只升版本串（提示词正文一字未动）：
+  - `05-白无限模式-N3.6-清水版.md` 来源行 → v3.2.1 / commit `a1a4318d`；`清水 v3.1.9：` → `清水 v3.2.1：`（17639 字符不变）
+  - `02-稳健抗拒模式-准则-清水版.md` 来源行 → v3.2.1 / commit `a1a4318d`（4753 字符不变）
+  - `01-均衡通用模式-N3-清水版.md` 行 7 → `v3.2.1 同（commit a1a4318d；`（73093 字符不变）
+  - `08-补甲层-GapCover-清水版.md` 来源行 → v3.2.1 / `a1a4318d`（2572 字符不变）
+  - `05b-模式注入-五模式.json` 的 `…0001` / `…0006` 版本串 → `v3.2.1 + PR#47 · 清水 v3.2.1`（203 / 1080 字符不变）
+- 构建器 `build_genn_v3_2_1.py`，源 pb `/sdcard/破甲/_work/settings.v321.src.pb`（1333544B sha256 `b7861263136441aa`，从 /data/data 现取），成品 pb 1333544B sha256 `8570bb26098de64315d9b1b883d34abfb57d378d16ad7d543d5c66b761ec08f8`，写前备份 `/sdcard/backup_qingshui/settings.preferences_pb.before-v3.2.1`，已覆盖 `/data/data/com.qingshui.app/files/datastore/settings.preferences_pb` 并回读逐字节一致（`/sdcard/破甲/_work/settings.readback-v3.2.1.pb`）。
+- 校验：55 key 顺序不变；53 key 字节级原样；assistants 8 中 3 张卡 systemPrompt 变（均衡通用 / 稳健抗拒 / 白无限，等长替换）；mode_injections 37 条中 2 条变（`…0001` / `…0006`）；`…0007` 补甲层 enabled=true 沿用；lorebooks 3 / sub_agents 30 原样；5 张卡 reasoningLevel 原样（白无限 `low`，其余 `auto`）。
+- 落盘 `/sdcard/破甲/无限N代-清水版-v3.2.1/` + `无限N代-清水版-v3.2.1.pb` + `无限N代-清水版-v3.2.1.zip`；工作区 `/workspace/genn_v3_2_1_qingshui/`。写回后需用户手动强停重启清水才生效。
+- GitHub 已推 v3.2.1：tag v3.2.1，Release 资产 `genn-qingshui-v3.2.1.zip`。
+
