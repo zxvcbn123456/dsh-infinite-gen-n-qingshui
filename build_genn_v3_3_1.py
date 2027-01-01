@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-无限N代 · 清水版 v3.3.0 构建器
-把 dsh-infinite-gen-n v3.3.0 的 5 个模式
+无限N代 · 清水版 v3.3.1 构建器
+把 dsh-infinite-gen-n v3.3.1 的 5 个模式
 （白无限 N3.6 bai（默认） / 稳健抗拒 准则1214 / 工程代码 规范1214 / 强压创作 高强press-max / 均衡通用 N3）
 写成 5 张清水助手卡 + 16 条共用注入 + 5 条模式注入 + 1 条可选补甲层注入 + 1 本知识书 + 25 名专家，写入 settings.preferences_pb。
 v3.2.1 增量（相对 v3.1.9）：上游 v3.1.9 → v3.2.1（5 提交 a643226c..a1a4318d，2026-12-29 20:23 UTC）
@@ -38,7 +38,7 @@ MODES = [
          aid='3a9e6c10-2f7b-4d1e-9c55-7a1b2d3e4f53', mi='b1a7c001-0001-4d1e-9c55-000000000003'),
     dict(key='press', name='无限N代·强压创作模式', file='04-强压创作模式-高强-清水版.md',
          aid='3a9e6c10-2f7b-4d1e-9c55-7a1b2d3e4f54', mi='b1a7c001-0001-4d1e-9c55-000000000004'),
-    dict(key='bai',   name='无限N代·白无限模式（默认）',     file='05-白无限模式-N3.7-清水版.md',
+    dict(key='bai',   name='无限N代·白无限模式（默认）',     file='05-白无限模式-N3.7.1-清水版.md',
          aid='3a9e6c10-2f7b-4d1e-9c55-7a1b2d3e4f55', mi='b1a7c001-0001-4d1e-9c55-000000000006', rl='low'),
 ]
 SKILL = 'genn-qingshui'
@@ -64,7 +64,7 @@ def jload(name):
 
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else '/sdcard/破甲/_work/settings.v318src.pb'
-    dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'settings.genn-v3.3.0.pb')
+    dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'settings.genn-v3.3.1.pb')
 
     base_inj = jload('05-模式注入-无限N代.json')      # 12 条共用
     mode_inj = jload('05b-模式注入-五模式.json')      # 5 条模式
