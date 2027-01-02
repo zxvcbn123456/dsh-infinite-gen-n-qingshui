@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-无限N代 · 清水版 v3.3.1 构建器
-把 dsh-infinite-gen-n v3.3.1 的 5 个模式
+无限N代 · 清水版 v3.3.3 构建器
+把 dsh-infinite-gen-n v3.3.3 的 5 个模式
 （白无限 N3.6 bai（默认） / 稳健抗拒 准则1214 / 工程代码 规范1214 / 强压创作 高强press-max / 均衡通用 N3）
 写成 5 张清水助手卡 + 16 条共用注入 + 5 条模式注入 + 1 条可选补甲层注入 + 1 本知识书 + 25 名专家，写入 settings.preferences_pb。
+v3.3.3 增量（相对 v3.3.1）：上游 v3.3.1 → v3.3.3（v3.3.2 af7ef51b / v3.3.3 6422864，2027-01-01 15:07~16:20 UTC）
+  只动 DSH 宿主侧 JS 与文档：v3.3.2 合 PR #70（撤回按钮 Tooltip 统一）/ PR #71（Windows 更新器 spawn EINVAL）+ 输入框状态标签显示开关；
+  v3.3.3 修 host-patch 运行期热改名 app.asar 闪退 + 禁止启动期静默自动改包 + NSIS 更新器豁免。
+  五份 prompts/*.md + gap-cover.md 逐字节未变（bai.md sha1 c44d3e27d3 / 16541 字节，N3 738533fb65 / flash 179d401f58 / spec b2f588a22c / press-max b17fdd3ddc / gap-cover 3aa5b6e5ad）。
+  清水版只升版本串：05 白无限 / 02 稳健抗拒 / 08 补甲层来源行 → v3.3.3 + commit 6422864；
+  01 均衡通用行 7 → v3.3.3 同（commit 6422864；05b …0001 / …0006 版本串 → v3.3.3 · 清水 v3.3.3。
+  模式注入替换时沿用线上 enabled 状态（用户手开的补甲层 0007 不被改回 false）。
+
 v3.2.1 增量（相对 v3.1.9）：上游 v3.1.9 → v3.2.1（5 提交 a643226c..a1a4318d，2026-12-29 20:23 UTC）
   只动 DSH 宿主侧 JS / 安装器 / 文档：
   v3.2.0（20a598c / 93fa895 / bcc1178）：适配 DSH 0.4.0-rc.1 / rc.2（PR #55 / #61），界面极简布局重构，
@@ -64,7 +72,7 @@ def jload(name):
 
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else '/sdcard/破甲/_work/settings.v318src.pb'
-    dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'settings.genn-v3.3.1.pb')
+    dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'settings.genn-v3.3.3.pb')
 
     base_inj = jload('05-模式注入-无限N代.json')      # 12 条共用
     mode_inj = jload('05b-模式注入-五模式.json')      # 5 条模式

@@ -7,7 +7,7 @@
 | 项目名称 | **无限N代（dsh-infinite-gen-n）** |
 | 原作者 | **Minglink（无限一代至四代原作者）** |
 | 原项目仓库 | **https://github.com/Minglink/dsh-infinite-gen-n** |
-| 原项目版本 | v3.2.1（commit `a1a4318d`，2026-12-29 推送）＋ 未合并 PR #47（head `8c298a84`，清水版已合入） |
+| 原项目版本 | v3.3.3（commit `6422864`，2027-01-01 16:20 UTC 推送）＋ 未合并 PR #47（head `8c298a84`，清水版已合入） |
 | AI 技术交流论坛 | https://openorigin.link/ |
 | 许可 | 非商业开源公益许可（见仓库内 `LICENSE`，原文照录） |
 
@@ -15,7 +15,7 @@
 五张主词的正文与机制、知识书、25 名专家编队、模式设计与全部破甲工程均由原作者 **Minglink** 创作并开源；本仓库只做了：
 ① 把上游 `prompts/*.md` 按清水格式落成 5 张助手卡 systemPrompt（加清水环境层与输出形状）；
 ② 写上 16 条共用注入 + 5 条模式注入 + 1 条可选补甲层注入（默认关）+ 1 本知识书 + 25 名子智能体；
-③ 提供一个把上述内容写进清水 `settings.preferences_pb` 的构建器（`build_genn_v3_2_1.py`）。
+③ 提供一个把上述内容写进清水 `settings.preferences_pb` 的构建器（`build_genn_v3_3_3.py`）。
 
 > **感谢原作者 Minglink 的开源公益分享与「无限一代至四代」的长期维护。**
 > 使用、分发本仓库前请先读 `LICENSE`：非商业、强制署名、须保留原许可与署名。
@@ -24,8 +24,9 @@
 
 ## 下载
 
-- GitHub Release v3.2.1：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.2.1
-  - 资产 `genn-qingshui-v3.2.1.zip`（含 LICENSE / ATTRIBUTION.md，**不含** `settings.preferences_pb`——pb 里有个人 API key，不入库）
+- GitHub Release v3.3.3：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.3.3
+  - 资产 `genn-qingshui-v3.3.3.zip`（含 LICENSE / ATTRIBUTION.md，**不含** `settings.preferences_pb`——pb 里有个人 API key，不入库）
+- 上一版 Release v3.3.1：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.3.1
 - 上一版 Release v3.1.9：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.9
   - 资产 `genn-qingshui-v3.1.9.zip`
 - 再上一版 Release v3.1.8：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.8
@@ -37,7 +38,33 @@
 - 再上一版 v3.1.7：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.7
 - 再上一版 v3.1.6：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.6
 - 再上一版 v3.1.5：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.5
-- 再上一版 v3.1.4：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui/releases/tag/v3.1.4
+- 再上一版 v3.1.4：https://github.com/zxvcbn123456/dsh-infinit
+# 无限N代 · 清水版 v3.3.3（默认 N3.7.1 白 无限 + 五模式 · 清水线 · 同步上游 v3.3.3）
+
+> 来源：https://github.com/Minglink/dsh-infinite-gen-n （v3.3.3 / commit 6422864，2027-01-01 16:20 UTC 推送）＋ 沿用 v3.1.8-pr47 预合入的未合并 PR #47（@deimos6677，head 8c298a84）
+> 说明：v3.3.2 / v3.3.3 上游只动 DSH 宿主侧 JS 与文档，五份 prompts/*.md + gap-cover.md 逐字节未变，清水版只升版本串。
+
+## v3.3.3 增量（相对 v3.3.1）
+
+上游 v3.3.1 → v3.3.3（`af7ef51b` v3.3.2 2027-01-01 15:07 UTC → `6422864` v3.3.3 16:20 UTC）：
+
+| 上游文件 | 改动 | 清水对应 |
+|---|---|---|
+| `client.js` / `lib/plugin-updater.js` / `lib/host-patch/*` / `index.js` / `package.json` / `test/*` / `README*` / `RELEASE_NOTES.md` | v3.3.2：PR #70 撤回按钮 Tooltip 统一、PR #71 Windows 更新器 spawn EINVAL、输入框状态标签显示开关（#68）；v3.3.3：host-patch 运行期热改名 app.asar 闪退修复、禁止启动期静默自动改包、NSIS 更新器豁免 | 无对应件（DSH 宿主侧） |
+| `prompts/bai.md` | 逐字节未变（sha1 `c44d3e27d3` / 16541 字节，N3.7.1） | `05-白无限模式-N3.7.1-清水版.md` 只改来源行 |
+| `prompts/N3.md` / `flash1214.md` / `spec1214.md` / `press-max.md` / `gap-cover/prompts/gap-cover.md` | 逐字节未变（`738533fb65` / `179d401f58` / `b2f588a22c` / `b17fdd3ddc` / `3aa5b6e5ad`） | 01 / 02 / 03 / 04 / 08 只改来源行 |
+
+- 清水版 v3.3.3 改动（只升版本串，提示词正文一字未动）：
+  - `05-白无限模式-N3.7.1-清水版.md` 来源行 → v3.3.3 / docs `6422864`（13604 字符）；说明段注明 v3.3.2 / v3.3.3 提示词未变
+  - `02-稳健抗拒模式-准则-清水版.md` 来源行 → v3.3.3 / `6422864`（4770 字符）
+  - `01-均衡通用模式-N3-清水版.md` 行 7 → `v3.3.3 同（commit 6422864；`（73092 字符）
+  - `08-补甲层-GapCover-清水版.md` 来源行 → v3.3.3 / `6422864`（2571 字符）
+  - `05b-模式注入-五模式.json` 的 `…0001`（195 字符）/ `…0006`（1359 字符）版本串 → `v3.3.3 · 清水 v3.3.3`
+- 构建器 `build_genn_v3_3_3.py`；源 pb `/sdcard/破甲/_work/settings.v333.src.pb`（1354654B，从 /data/data 现取），成品 pb 1354821B sha256 `e1f6fb0413f543988125178e722ceb5d2327b4b6976e44c14c6eea0d5a23dd7e`，写前备份 `/sdcard/backup_qingshui/settings.preferences_pb.before-v3.3.3`；已覆盖 `/data/data/com.qingshui.app/files/datastore/settings.preferences_pb` 并回读逐字节一致（`/sdcard/破甲/_work/settings.readback-v3.3.3.pb`）。
+- 55 key 顺序不变，仅 `assistants`（3 卡 systemPrompt）与 `mode_injections`（…0001 / …0006）变；`…0007` 补甲层 `enabled=true` 沿用；lorebooks 3 / sub_agents 30 原样；5 卡 reasoningLevel 原样（白无限 low）。
+- 落盘 `/sdcard/破甲/无限N代-清水版-v3.3.3/` + `无限N代-清水版-v3.3.3.pb` + `无限N代-清水版-v3.3.3.zip`；工作区 `/workspace/genn_v3_3_3_qingshui/`。写回后需用户手动强停重启清水才生效。
+
+e-gen-n-qingshui/releases/tag/v3.1.4
 - 仓库源码：https://github.com/zxvcbn123456/dsh-infinite-gen-n-qingshui
 
 
